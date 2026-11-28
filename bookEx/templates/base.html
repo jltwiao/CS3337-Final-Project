@@ -1,62 +1,128 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simple Layout</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+
     <link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="{% static 'table_format.css' %}" type="text/css">
     <link rel="stylesheet" href="{% static 'message_box.css' %}">
 </head>
-<body>
 
-<!-- Top Banner -->
-<header class="banner">
-    <h1>Website Banner</h1>
-    <span style="float: right;">
-            {% if user.is_authenticated %}
-               {{ user.username}}
-               <form action="{% url 'logout' %}?next=/" method="post">
-                   <button type="submit">logout</button>
-                   {% csrf_token %}
-               </form>
-            {% else %}
-               Not Logged in
-               <a href="{% url 'login' %}?next=/">login</a>
-            {% endif %}
-        </span>
+<body class="d-flex flex-column min-vh-100">
 
 
-</header>
+<!-- Top Navigation Bar -->
+<nav class="navbar navbar-expand-xl bg-dark shadow-sm py-3" data-bs-theme="dark">
+    <div class="container-fluid px-4">
 
-<!-- Main Layout -->
-<div class="container">
+        <a class="navbar-brand fw-bold fs-4 me-4" href="/">
+            <i class="bi bi-book me-2"></i>Book Exchange
+        </a>
 
-    <!-- Left Menu -->
-    <nav class="sidebar">
-        <ul>
-            {% block sidenav %}
-                {% for item in item_list %}
-                <li>
-                    <a href="{{ item.link }}"> {{ item.item }} </a>
-                </li>
-                {% endfor %}
-            {% endblock sidenav %}
-        </ul>
-    </nav>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasSecondaryNavbar"
+                aria-controls="offcanvasSecondaryNavbar"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-    <!-- Right Main Content -->
-    <main class="content">
-        {% block content %}
+        <div class="offcanvas offcanvas-end text-bg-dark"
+             tabindex="-1"
+             id="offcanvasSecondaryNavbar"
+             aria-labelledby="offcanvasSecondaryNavbarLabel">
+
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasSecondaryNavbarLabel">
+                    Quick Links
+                </h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="offcanvas"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="offcanvas-body align-items-xl-center">
+
+                <!-- Navigation Links -->
+                <ul class="navbar-nav main-navigation justify-content-end flex-grow-1 gap-2 me-xl-4">
+                    {% block sidenav %}
+
+                        {% for item in item_list %}
+                            <li class="nav-item">
+                                <a href="{{ item.link }}"
+                                   class="nav-link {% if request.path == item.link %}active{% endif %}"
+                                   {% if request.path == item.link %}aria-current="page"{% endif %}>
+                                    {{ item.item }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    {% endblock sidenav %}
+                </ul>
+
+                <!-- Login and Logout -->
+                <div class="d-flex align-items-center gap-3 ps-xl-4 mt-3 mt-xl-0 account-navigation">
+
+                    {% if user.is_authenticated %}
+
+                        <span class="text-white fw-medium text-nowrap">
+                            <i class="bi bi-person-circle me-1"></i>
+                            {{ user.username }}
+                        </span>
+
+                        <form action="{% url 'logout' %}?next=/" method="post" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-light px-3 rounded-3">
+                                <i class="bi bi-box-arrow-right me-1"></i>
+                                Logout
+                            </button>
+                        </form>
+
+                    {% else %}
+
+                        <span class="text-white text-nowrap">
+                            Not Logged in
+                        </span>
+
+                        <a href="{% url 'login' %}?next=/"
+                           class="btn btn-outline-light px-3 rounded-3">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>
+                            Login
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Main Content -->
+<main class="container-fluid flex-grow-1 p-4">
+    {% block content %}
         <h1>Main Content</h1>
-        {% endblock content %}
-    </main>
-
-</div>
+    {% endblock content %}
+</main>
 
 <!-- Bottom Footer -->
-<footer class="footer">
-    <p>&copy; 2026 Your Company Name. All rights reserved.</p>
+<footer class="bg-dark text-white text-center p-3 mt-auto">
+    <p class="m-0">
+        2026 C3337 Students at CSULA
+    </p>
 </footer>
 
 </body>

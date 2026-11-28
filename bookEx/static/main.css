@@ -66,3 +66,35 @@ body {
     text-align: center;
     padding: 10px;
 }
+
+.navbar .main-navigation a {
+    display: block;
+    color: #ced4da;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Navigation hover effect */
+.navbar .main-navigation a:hover,
+.navbar .main-navigation a:focus-visible {
+    background-color: #495057;
+    color: #ffffff;
+}
+
+/* Currently selected navigation link */
+.navbar .main-navigation a.active {
+    background-color: #495057;
+    color: #ffffff;
+    box-shadow: inset 0 -3px 0 #0d6efd;
+}
+
+/* Separate navigation links from account controls */
+@media (min-width: 1200px) {
+    .account-navigation {
+        border-left: 1px solid #495057;
+    }
+}

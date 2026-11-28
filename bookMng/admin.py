@@ -6,7 +6,13 @@ from .models import Book
 from .models import MainMenu
 from .models import MessageThread, PrivateMessage
 
-admin.site.register(MainMenu)
+
+@admin.register(MainMenu)
+class MainMenuAdmin(admin.ModelAdmin):
+    list_display = ("item", "link", "position")
+    list_editable = ("position",)
+    ordering = ("position", "id")
+
 
 admin.site.register(Book)
 

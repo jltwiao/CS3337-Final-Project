@@ -110,10 +110,13 @@ class PrivateMessage(models.Model):
 class MainMenu(models.Model):
     item = models.CharField(max_length=300, unique=True)
     link = models.CharField(max_length=300, unique=True)
+    position = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['position', 'id']
 
     def __str__(self):
         return self.item
-
 
 class Book(models.Model):
     name = models.CharField(max_length=200)
