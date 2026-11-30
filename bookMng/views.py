@@ -144,6 +144,34 @@ def inbox(request: HttpRequest) -> HttpResponse:
     return render(request, "bookMng/inbox.html", context)
 
 
+@require_GET
+def aboutus(request):
+    return render(request,
+                  'bookMng/aboutus.html',
+                  {
+                      'item_list': MainMenu.objects.all()
+                  })
+
+
+def search_books(request):
+    query = request.GET.get('q', '').strip()
+    books = Book.objects.none()
+
+    if query:
+        books = Book.objects.filter(
+            Q(name__icontains=query) |
+            Q(username__username__icontains=query)
+        )
+
+    return render(request,
+                  'bookMng/search_book.html',
+                  {
+                      'item_list': MainMenu.objects.all(),
+                      'books': books,
+                      'query': query,
+                  })
+
+
 @login_required
 @require_http_methods(["GET", "POST"])
 def thread_detail(request: HttpRequest, thread_id: int) -> HttpResponse:
