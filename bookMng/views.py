@@ -66,12 +66,13 @@ def postbook(request):
 
 @login_required(login_url=reverse_lazy('login'))
 def index(request):
+    recent_books = Book.objects.select_related('username').order_by('-id')[:6]
     return render(request,
                   'bookMng/index.html',
                   {
-                      'item_list': MainMenu.objects.all()
+                      'item_list': MainMenu.objects.all(),
+                      'recent_books': recent_books,
                   })
-
 
 def book_detail(request, book_id):
     book = Book.objects.get(id=book_id)
