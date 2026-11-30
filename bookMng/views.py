@@ -29,8 +29,6 @@ class Register(CreateView):
 @login_required(login_url=reverse_lazy('login'))
 def displaybooks(request):
     books = Book.objects.all()
-    for b in books:
-        b.pic_path = b.picture.url[14:]
     return render(request,
                   'bookMng/displaybooks.html',
                   {
@@ -78,7 +76,6 @@ def index(request):
 def book_detail(request, book_id):
     book = Book.objects.get(id=book_id)
 
-    book.pic_path = book.picture.url[14:]
     return render(request,
                   'bookMng/book_detail.html',
                   {
@@ -89,8 +86,6 @@ def book_detail(request, book_id):
 
 def mybooks(request):
     books = Book.objects.filter(username=request.user)
-    for b in books:
-        b.pic_path = b.picture.url[14:]
     return render(request,
                   'bookMng/mybooks.html',
                   {
@@ -160,6 +155,7 @@ def search_books(request):
     if query:
         books = Book.objects.filter(
             Q(name__icontains=query) |
+            Q(author__icontains=query) |
             Q(username__username__icontains=query)
         )
 

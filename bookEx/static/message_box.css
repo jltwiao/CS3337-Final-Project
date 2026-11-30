@@ -1,32 +1,8 @@
-.message-box-container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 20px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
-.message-box-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-}
-
-.message-box-header h1 {
-    margin: 0;
-    font-size: 28px;
-    color: #222;
-}
-
 .back-link {
     display: inline-block;
     margin-top: 8px;
     text-decoration: none;
-    color: #555;
+    color: #0a58ca;
 }
 
 .thread-list {
@@ -39,14 +15,16 @@
     text-decoration: none;
     color: inherit;
     padding: 16px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #dee2e6;
     border-radius: 10px;
-    background: #fafafa;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    background: #f8f9fa;
+    overflow-wrap: anywhere;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.thread-card:hover {
-    transform: translateY(-2px);
+.thread-card:hover,
+.thread-card:focus-visible {
+    border-color: #0d6efd;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
@@ -64,13 +42,13 @@
 }
 
 .thread-time {
-    color: #777;
+    color: #5c636a;
     font-size: 14px;
 }
 
 .thread-card-body p {
     margin: 0;
-    color: #444;
+    color: #495057;
 }
 
 .thread-unread-badge {
@@ -78,7 +56,7 @@
     margin-top: 12px;
     padding: 6px 10px;
     border-radius: 999px;
-    background: #d7263d;
+    background: #0d6efd;
     color: #fff;
     font-size: 13px;
     font-weight: 600;
@@ -90,14 +68,16 @@
     gap: 14px;
     padding: 18px;
     min-height: 320px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #dee2e6;
     border-radius: 12px;
-    background: #f8f9fb;
+    background: #f8f9fa;
     margin-bottom: 24px;
 }
 
 .message-bubble {
     max-width: 75%;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: 12px 14px;
     border-radius: 14px;
     line-height: 1.5;
@@ -105,13 +85,13 @@
 
 .message-bubble.sent {
     align-self: flex-end;
-    background: #dbeafe;
+    background: #cfe2ff;
     border-bottom-right-radius: 4px;
 }
 
 .message-bubble.received {
     align-self: flex-start;
-    background: #ececec;
+    background: #e9ecef;
     border-bottom-left-radius: 4px;
 }
 
@@ -121,7 +101,7 @@
     gap: 14px;
     margin-bottom: 8px;
     font-size: 12px;
-    color: #666;
+    color: #5c636a;
 }
 
 .message-author {
@@ -141,57 +121,8 @@
     gap: 10px;
 }
 
-.message-compose-form label {
-    font-weight: 600;
-    color: #333;
-}
-
-.message-compose-form textarea,
-.message-compose-form select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
-    box-sizing: border-box;
-}
-
-.btn-primary,
-.btn-secondary {
-    display: inline-block;
-    width: fit-content;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    text-decoration: none;
-}
-
-.btn-primary {
-    background: #2563eb;
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #1d4ed8;
-}
-
-.btn-secondary {
-    background: #e5e7eb;
-    color: #222;
-}
-
-.btn-secondary:hover {
-    background: #d1d5db;
-}
-
-.empty-state {
-    padding: 32px;
-    text-align: center;
-    border: 1px dashed #ccc;
-    border-radius: 12px;
-    background: #fafafa;
+.message-compose-form .btn {
+    align-self: flex-start;
 }
 
 .compose-page-form {

@@ -98,3 +98,179 @@ body {
         border-left: 1px solid #495057;
     }
 }
+/* Shared page design, using the navigation's charcoal and blue palette. */
+body {
+    background-color: #f1f3f5;
+    color: #212529;
+}
+
+.site-content {
+    min-width: 0;
+    max-width: 1200px;
+    padding: 32px 24px;
+}
+
+.page-panel,
+.table-container,
+.message-box-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(33, 37, 41, 0.06);
+}
+
+.page-panel.form-panel {
+    max-width: 720px;
+}
+
+.page-header,
+.message-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.site-content h1 {
+    margin: 0;
+    color: #212529;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.page-description {
+    margin: 8px 0 0;
+    color: #5c636a;
+}
+
+.site-content a:not(.btn):not(.thread-card) {
+    color: #0a58ca;
+    text-underline-offset: 3px;
+}
+
+.site-content a:not(.btn):not(.thread-card):hover {
+    color: #084298;
+}
+
+.site-content a:focus-visible,
+.site-content button:focus-visible {
+    outline: 3px solid #0d6efd;
+    outline-offset: 3px;
+}
+
+.site-content .btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.site-form p {
+    margin-bottom: 20px;
+}
+
+.site-form label,
+.message-compose-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.site-form input:not([type="hidden"]):not([type="submit"]),
+.site-form select,
+.site-form textarea,
+.message-compose-form textarea,
+.message-compose-form select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #adb5bd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #212529;
+    font: inherit;
+}
+
+.site-form input:focus-visible,
+.site-form select:focus-visible,
+.site-form textarea:focus-visible,
+.message-compose-form textarea:focus-visible,
+.message-compose-form select:focus-visible {
+    border-color: #0d6efd;
+    outline: 3px solid rgba(13, 110, 253, 0.2);
+    outline-offset: 1px;
+}
+
+.site-content textarea {
+    resize: vertical;
+}
+
+.site-form .helptext {
+    display: block;
+    margin-top: 6px;
+    color: #5c636a;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.site-form ul {
+    padding-left: 20px;
+}
+
+.site-form .errorlist {
+    padding: 12px 12px 12px 30px;
+    border-radius: 8px;
+    background: #f8d7da;
+    color: #842029;
+}
+
+.form-alternative {
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.empty-state {
+    padding: 32px 20px;
+    text-align: center;
+    border: 1px dashed #adb5bd;
+    border-radius: 8px;
+    background: #f8f9fa;
+    color: #5c636a;
+}
+
+.site-notices {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+}
+
+@media (max-width: 575.98px) {
+    .site-content {
+        padding: 20px 12px;
+    }
+
+    .page-panel,
+    .table-container,
+    .message-box-container {
+        padding: 20px 16px;
+    }
+}

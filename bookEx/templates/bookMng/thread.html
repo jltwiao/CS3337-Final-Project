@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Conversation | Book Exchange{% endblock title %}
+
 {% block content %}
 <div class="message-box-container">
     <div class="message-box-header">
@@ -11,7 +13,7 @@
 
         <form method="post" action="{% url 'mark_thread_read' thread.id %}">
             {% csrf_token %}
-            <button class="btn-secondary" type="submit">Mark Read</button>
+            <button class="btn btn-outline-secondary" type="submit">Mark Read</button>
         </form>
     </div>
 
@@ -35,7 +37,7 @@
         {% csrf_token %}
         <label for="id_body">Reply</label>
         <textarea id="id_body" name="body" rows="5" placeholder="Write your message here..."></textarea>
-        <button class="btn-primary" type="submit">Send Message</button>
+        <button class="btn btn-primary" type="submit">Send Message</button>
     </form>
 </div>
 {% endblock %}

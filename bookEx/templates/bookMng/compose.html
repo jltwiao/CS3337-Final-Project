@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Compose Message | Book Exchange{% endblock title %}
+
 {% block content %}
 <div class="message-box-container">
     <div class="message-box-header">
@@ -26,7 +28,7 @@
         <label for="id_body">Message</label>
         <textarea id="id_body" name="body" rows="7" placeholder="Write your message here..." required></textarea>
 
-        <button class="btn-primary" type="submit">Send</button>
+        <button class="btn btn-primary" type="submit">Send</button>
     </form>
 </div>
 {% endblock content %}

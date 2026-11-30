@@ -1,46 +1,62 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}My Books | Book Exchange{% endblock title %}
+
 {% block content %}
-   <h1>Display Books</h1>
-   <table border="2" >
-      <tr>
-          <th>
-              Book Name
-          </th>
-          <th>
-              Book Price
-          </th>
-          <th>
-              User Name
-          </th>
-
-          <th>
-              DELETE
-          </th>
-
-
-
-      </tr>
-   {% for book in books %}
-       <tr>
-         <td>
-        <a href="book_detail/{{ book.id }}">  {{ book.name }} </a>
-         </td>
-         <td>
-            {{ book.price }}
-         </td>
-          <td>
-            {{ book.username }}
-         </td>
-
-
-       <td>
-        <a href="book_delete/{{ book.id }}">  <img src="{% static 'delete_button.jpg' %}" width="100" />
-         </a>
-       </td>
-
-      </tr>
-   {% endfor %}
-   </table>
+  <div class="table-container">
+    <div class="page-header">
+      <div>
+        <h1>My Books</h1>
+        <p class="page-description">View and manage the books you have posted.</p>
+      </div>
+      <a class="btn btn-primary" href="{% url 'postbook' %}">Post a Book</a>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Your books" tabindex="0">
+      <table class="professional-table book-table">
+        <thead>
+          <tr>
+            <th scope="col">Cover</th>
+            <th scope="col">Book Name</th>
+            <th scope="col">Author</th>
+            <th scope="col">Book Price</th>
+            <th scope="col">Seller</th>
+            <th scope="col">Post Date</th>
+            <th scope="col">Reference</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in books %}
+          <tr>
+            <td>
+              {% if book.cover_url %}
+                <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140" loading="lazy">
+              {% else %}
+                <span class="book-cover-placeholder">No cover available</span>
+              {% endif %}
+            </td>
+            <td><a href="{% url 'book_detail' book.id %}">{{ book.name }}</a></td>
+            <td>{{ book.author|default:"Not provided" }}</td>
+            <td class="book-price">${{ book.price|floatformat:2 }}</td>
+            <td>{{ book.username|default:"Not provided" }}</td>
+            <td>{{ book.publishdate|date:"M j, Y" }}</td>
+            <td>
+              {% if book.reference_url %}
+                <a class="book-reference" href="{{ book.reference_url }}" target="_blank" rel="noopener noreferrer" aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference ↗</a>
+              {% else %}
+                <span class="book-missing">Not provided</span>
+              {% endif %}
+            </td>
+            <td><a class="btn btn-outline-danger btn-sm" href="{% url 'book_delete' book.id %}" aria-label="Delete {{ book.name }}">Delete</a></td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="empty-state">You have not posted any books yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
 {% endblock content %}

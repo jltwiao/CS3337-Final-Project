@@ -1,48 +1,54 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}{{ book.name }} | Book Exchange{% endblock title %}
+
 {% block content %}
-   <h1>Book Detail</h1>
-   <table border="2" >
-      <tr>
-          <th>
-              Book Picture
-          </th>
-          <th>
-              Book Name
-          </th>
-          <th>
-              Book Price
-          </th>
-          <th>
-              User Name
-          </th>
-          <th>
-              Book Post Date
-          </th>
-          <th>
-              Book Web
-          </th>
-      </tr>
-       <tr>
-           <td>
-           <img src="{% static book.pic_path %}" width="100" />
-         </td>
-         <td>
-            {{ book.name }}
-         </td>
-         <td>
-            {{ book.price }}
-         </td>
-          <td>
-            {{ book.username }}
-         </td>
-           <td>
-            {{ book.publishdate }}
-         </td>
-           <td>
-               {{ book.web }}
-           </td>
-      </tr>
-   </table>
+  <div class="table-container">
+    <div class="page-header">
+      <div>
+        <h1>Book Detail</h1>
+        <p class="page-description">{{ book.name }}</p>
+      </div>
+      <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">Back to Books</a>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Book details" tabindex="0">
+      <table class="professional-table book-table">
+        <thead>
+          <tr>
+            <th scope="col">Cover</th>
+            <th scope="col">Book Name</th>
+            <th scope="col">Author</th>
+            <th scope="col">Book Price</th>
+            <th scope="col">Seller</th>
+            <th scope="col">Post Date</th>
+            <th scope="col">Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              {% if book.cover_url %}
+                <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140">
+              {% else %}
+                <span class="book-cover-placeholder">No cover available</span>
+              {% endif %}
+            </td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.author|default:"Not provided" }}</td>
+            <td class="book-price">${{ book.price|floatformat:2 }}</td>
+            <td>{{ book.username|default:"Not provided" }}</td>
+            <td>{{ book.publishdate|date:"M j, Y" }}</td>
+            <td>
+              {% if book.reference_url %}
+                <a class="book-reference" href="{{ book.reference_url }}" target="_blank" rel="noopener noreferrer" aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference ↗</a>
+              {% else %}
+                <span class="book-missing">Not provided</span>
+              {% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 {% endblock content %}

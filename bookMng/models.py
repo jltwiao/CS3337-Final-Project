@@ -1,6 +1,9 @@
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
 from django.db import models
+from django.templatetags.static import static
 from django.utils import timezone
 
 
@@ -120,9 +123,27 @@ class MainMenu(models.Model):
 
 class Book(models.Model):
     name = models.CharField(max_length=200)
+    author = models.CharField(max_length=200, default='')
     web = models.URLField(max_length=300)
     price = models.DecimalField(decimal_places=2, max_digits=8)
     publishdate = models.DateField(auto_now=True)
     picture = models.FileField(upload_to='bookEx/static/uploads')
     pic_path = models.CharField(max_length=300, editable=False, blank=True)
     username = models.ForeignKey(User, blank=True, null=True, on_delete=models.CASCADE)
+
+    @property
+    def cover_url(self):
+        if not self.picture:
+            return ''
+        static_prefix = 'bookEx/static/'
+        if self.picture.name.startswith(static_prefix):
+            return static(self.picture.name[len(static_prefix):])
+        return self.picture.url
+
+    @property
+    def reference_url(self):
+        try:
+            URLValidator(schemes=['http', 'https'])(self.web)
+        except ValidationError:
+            return ''
+        return self.web

@@ -1,15 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Index</title>
-</head>
-<body>
-    {% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
+{% block title %}Home | Book Exchange{% endblock title %}
+
 {% block content %}
-    <h1>Welcome to Book Exchange System</h1>
+<div class="page-panel">
+    <div class="page-header">
+        <div>
+            <h1>Welcome to Book Exchange</h1>
+            <p class="page-description">Find your next book, share your own, and connect with other readers.</p>
+        </div>
+    </div>
+    <p>Browse books from the community or post a book you would like to sell.</p>
+    <div class="page-actions">
+        <a class="btn btn-primary" href="{% url 'displaybooks' %}">Browse Books</a>
+        <a class="btn btn-outline-secondary" href="{% url 'postbook' %}">Post a Book</a>
+    </div>
+</div>
 {% endblock content %}
-</body>
-</html>

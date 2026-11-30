@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Inbox | Book Exchange{% endblock title %}
+
 {% block content %}
 <div class="message-box-container">
     <div class="message-box-header">
         <h1>Inbox</h1>
-        <a class="btn-primary" href="{% url 'compose_message' %}">New Message</a>
+        <a class="btn btn-primary" href="{% url 'compose_message' %}">New Message</a>
     </div>
 
     {% if thread_data %}
@@ -47,7 +49,7 @@
     {% else %}
         <div class="empty-state">
             <p>You have no conversations yet.</p>
-            <a class="btn-primary" href="{% url 'compose_message' %}">Start a Conversation</a>
+            <a class="btn btn-primary" href="{% url 'compose_message' %}">Start a Conversation</a>
         </div>
     {% endif %}
 </div>
