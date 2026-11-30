@@ -83,7 +83,7 @@ def book_detail(request, book_id):
                       'book': book
                   })
 
-
+@login_required(login_url=reverse_lazy('login'))
 def mybooks(request):
     books = Book.objects.filter(username=request.user)
     return render(request,
@@ -94,8 +94,14 @@ def mybooks(request):
                   })
 
 
+@login_required(login_url=reverse_lazy('login'))
+@require_POST
 def book_delete(request, book_id):
-    book = Book.objects.get(id=book_id)
+    book = get_object_or_404(Book, id=book_id)
+
+    if book.username != request.user:
+        raise Http404("Book not found.")
+
     book.delete()
 
     return render(request,
