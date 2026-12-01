@@ -66,12 +66,13 @@ def postbook(request):
 
 @login_required(login_url=reverse_lazy('login'))
 def index(request):
+    recent_books = Book.objects.select_related('username').order_by('-id')[:6]
     return render(request,
                   'bookMng/index.html',
                   {
-                      'item_list': MainMenu.objects.all()
+                      'item_list': MainMenu.objects.all(),
+                      'recent_books': recent_books,
                   })
-
 
 def book_detail(request, book_id):
     book = Book.objects.get(id=book_id)
@@ -83,7 +84,7 @@ def book_detail(request, book_id):
                       'book': book
                   })
 
-
+@login_required(login_url=reverse_lazy('login'))
 def mybooks(request):
     books = Book.objects.filter(username=request.user)
     return render(request,
@@ -94,8 +95,14 @@ def mybooks(request):
                   })
 
 
+@login_required(login_url=reverse_lazy('login'))
+@require_POST
 def book_delete(request, book_id):
-    book = Book.objects.get(id=book_id)
+    book = get_object_or_404(Book, id=book_id)
+
+    if book.username != request.user:
+        raise Http404("Book not found.")
+
     book.delete()
 
     return render(request,

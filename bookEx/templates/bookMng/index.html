@@ -4,17 +4,51 @@
 {% block title %}Home | Book Exchange{% endblock title %}
 
 {% block content %}
-<div class="page-panel">
-    <div class="page-header">
-        <div>
-            <h1>Welcome to Book Exchange</h1>
-            <p class="page-description">Find your next book, share your own, and connect with other readers.</p>
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Find your next book.<br>Share your own.</h1>
+        <p class="hero-sub">Buy, sell, and swap books with other students at CSULA.</p>
+
+        <form method="get" action="{% url 'search_books' %}" class="hero-search" role="search">
+            <input type="search" name="q" placeholder="Search by title, author, or seller" aria-label="Search books">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button>
+        </form>
+
+        <div class="hero-actions">
+            <a class="btn btn-light" href="{% url 'displaybooks' %}"><i class="bi bi-book me-1"></i>Browse Books</a>
+            <a class="btn btn-outline-light" href="{% url 'postbook' %}"><i class="bi bi-plus-circle me-1"></i>Post a Book</a>
         </div>
     </div>
-    <p>Browse books from the community or post a book you would like to sell.</p>
-    <div class="page-actions">
-        <a class="btn btn-primary" href="{% url 'displaybooks' %}">Browse Books</a>
-        <a class="btn btn-outline-secondary" href="{% url 'postbook' %}">Post a Book</a>
+</section>
+
+<section class="page-panel recent-strip">
+    <div class="page-header">
+        <div>
+            <h2 class="h3 mb-1">Recently added</h2>
+            <p class="page-description">The newest listings from the community.</p>
+        </div>
+        <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">View all</a>
     </div>
-</div>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+        {% for book in recent_books %}
+        <div class="col">
+            <div class="card book-card h-100">
+                {% if book.cover_url %}
+                    <img src="{{ book.cover_url }}" class="card-img-top book-card-img" alt="Cover of {{ book.name }}" loading="lazy">
+                {% else %}
+                    <div class="book-card-img book-card-noimg">No cover</div>
+                {% endif %}
+                <div class="card-body p-2">
+                    <a class="book-card-title stretched-link" href="{% url 'book_detail' book.id %}">{{ book.name }}</a>
+                    <div class="small text-muted text-truncate">{{ book.author|default:"Unknown author" }}</div>
+                    <div class="book-price fw-bold mt-1">${{ book.price|floatformat:2 }}</div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12"><p class="empty-state">No books posted yet. Be the first!</p></div>
+        {% endfor %}
+    </div>
+</section>
 {% endblock content %}
