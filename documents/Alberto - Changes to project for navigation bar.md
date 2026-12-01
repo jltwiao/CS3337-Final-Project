@@ -16,13 +16,13 @@ class MainMenu(models.Model):
 
 In `admin.py`, replace this:
 
-```
+```python
 admin.site.register(MainMenu)
 ```
 
 with:
 
-```
+```python
 @admin.register(MainMenu)
 class MainMenuAdmin(admin.ModelAdmin):
     list_display = ("item", "link", "position")

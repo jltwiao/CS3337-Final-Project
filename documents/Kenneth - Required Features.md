@@ -1,10 +1,10 @@
-#1) bookMng urls.py -> add 
-
+#1) `bookMng/urls.py` -> add 
+```python
     path('aboutus', views.aboutus, name='aboutus'),
     path('search', views.search_books, name='search_books'),
-
-#2) bookMng -> views.py add 
-
+```
+#2) `bookMng` -> `views.py` add 
+```python
 @require_GET
 def aboutus(request):
     return render(request,
@@ -30,8 +30,9 @@ def search_books(request):
                       'books': books,
                       'query': query,
                   })
+```
 
-#3) local/admin add new menu
+#3) `localhost/admin` add new menu
 
 Item: Search Books
 Link: /search
@@ -41,8 +42,8 @@ Link: /search
 Item: About Us
 Link: /aboutus
 
-#5) bookMng -> create new html called aboutus.html
-
+#5) `bookMng` -> create new html called `aboutus.html`
+```html
 {% extends "base.html" %}
 {% load static %}
 
@@ -99,10 +100,10 @@ Link: /aboutus
     <p>CS 3337 | Section 02 | 2026 | Professor Guo</p>
 
 {% endblock content %}
+```
 
-
-#6) bookMng create new template -> search_book.html
-
+#6) `bookMng` create new template -> s`earch_book.html`
+```html
 {% extends 'base.html' %}
 
 {% block sidenav %}
@@ -135,3 +136,4 @@ Link: /aboutus
 {% endif %}
 
 {% endblock %}
+```
