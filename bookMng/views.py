@@ -2,7 +2,8 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.db.models import Q
+from django.contrib.auth.views import redirect_to_login
+from django.db.models import Avg, Count, Q
 from django.http import Http404, HttpRequest, HttpResponse
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
@@ -10,8 +11,8 @@ from django.urls import reverse_lazy
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django.views.generic.edit import CreateView
 
-from .forms import BookForm
-from .models import Book
+from .forms import BookCommentForm, BookForm, BookRatingForm
+from .models import Book, BookRating
 from .models import MainMenu
 from .models import MessageThread, PrivateMessage
 
@@ -74,15 +75,56 @@ def index(request):
                       'recent_books': recent_books,
                   })
 
+@require_http_methods(['GET', 'HEAD', 'POST'])
 def book_detail(request, book_id):
-    book = Book.objects.get(id=book_id)
+    book = get_object_or_404(Book, pk=book_id)
+    if request.method == 'POST' and not request.user.is_authenticated:
+        return redirect_to_login(request.get_full_path(), login_url=reverse_lazy('login'))
 
-    return render(request,
-                  'bookMng/book_detail.html',
-                  {
-                      'item_list': MainMenu.objects.all(),
-                      'book': book
-                  })
+    user_rating = book.ratings.filter(user=request.user).first() if request.user.is_authenticated else None
+    comment_form = BookCommentForm(prefix='comment')
+    rating_form = BookRatingForm(prefix='rating', initial={'score': user_rating.score if user_rating else None})
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        if action == 'comment':
+            comment_form = BookCommentForm(request.POST, prefix='comment')
+            if comment_form.is_valid():
+                book.comments.create(user=request.user, body=comment_form.cleaned_data['body'])
+                return redirect('book_detail', book_id=book.pk)
+        elif action == 'rate':
+            rating_form = BookRatingForm(request.POST, prefix='rating')
+            if rating_form.is_valid():
+                BookRating.objects.update_or_create(
+                    book=book, user=request.user, defaults={'score': rating_form.cleaned_data['score']},
+                )
+                return redirect('book_detail', book_id=book.pk)
+        elif action in ('bookmark', 'unbookmark'):
+            if action == 'bookmark':
+                book.bookmarked_by.add(request.user)
+            else:
+                book.bookmarked_by.remove(request.user)
+            return redirect('book_detail', book_id=book.pk)
+        else:
+            return HttpResponse('Unknown action.', status=400)
+
+    return render(request, 'bookMng/book_detail.html', {
+        'book': book,
+        'comments': book.comments.select_related('user'),
+        'rating_summary': book.ratings.aggregate(average=Avg('score'), count=Count('id')),
+        'comment_form': comment_form,
+        'rating_form': rating_form,
+        'is_bookmarked': request.user.is_authenticated and book.bookmarked_by.filter(pk=request.user.pk).exists(),
+    }, status=400 if request.method == 'POST' else 200)
+
+
+@login_required(login_url=reverse_lazy('login'))
+@require_GET
+def bookmarks(request):
+    return render(request, 'bookMng/bookmarks.html', {
+        'books': request.user.bookmarked_books.order_by('name', 'id'),
+    })
+
 
 @login_required(login_url=reverse_lazy('login'))
 def mybooks(request):

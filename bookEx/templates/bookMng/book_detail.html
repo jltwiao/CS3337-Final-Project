@@ -50,5 +50,69 @@
         </tbody>
       </table>
     </div>
+    {% if user.is_authenticated %}
+      <form method="post" class="mt-3">
+        {% csrf_token %}
+        {% if is_bookmarked %}
+          <button type="submit" class="btn btn-primary" name="action" value="unbookmark" aria-label="Remove bookmark" title="Remove bookmark">
+            <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
+          </button>
+        {% else %}
+          <button type="submit" class="btn btn-outline-secondary" name="action" value="bookmark" aria-label="Bookmark this book" title="Bookmark this book">
+            <i class="bi bi-bookmark" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+      </form>
+    {% else %}
+      <p class="mt-3"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in</a> to bookmark, rate, or comment.</p>
+    {% endif %}
+
+    <section class="mt-4 border-top pt-3">
+      <h2 class="h4">Ratings</h2>
+      {% if rating_summary.count %}
+        <p>{{ rating_summary.average|floatformat:1 }} / 5 from {{ rating_summary.count }} rating{{ rating_summary.count|pluralize }}</p>
+      {% else %}
+        <p>No ratings yet.</p>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="rate">
+          <fieldset class="mb-2">
+            <legend class="h6">{{ rating_form.score.label }}</legend>
+            {{ rating_form.score.errors }}
+            <div class="rating-stars">
+              {% for star in rating_form.score %}
+                {{ star.tag }}
+                <label for="{{ star.id_for_label }}">
+                  <span class="visually-hidden">{{ star.choice_label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <button class="btn btn-primary" type="submit">Save Rating</button>
+        </form>
+      {% endif %}
+    </section>
+
+    <section class="mt-4 border-top pt-3">
+      <h2 class="h4">Comments</h2>
+      {% if user.is_authenticated %}
+        <form method="post" class="site-form mb-3">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="comment">
+          {{ comment_form.as_p }}
+          <button class="btn btn-primary" type="submit">Post Comment</button>
+        </form>
+      {% endif %}
+      {% for comment in comments %}
+        <article class="border rounded p-3 mb-2">
+          <strong>{{ comment.user.username }}</strong>
+          <div class="text-break">{{ comment.body|linebreaksbr }}</div>
+        </article>
+      {% empty %}
+        <p>No comments yet.</p>
+      {% endfor %}
+    </section>
   </div>
 {% endblock content %}

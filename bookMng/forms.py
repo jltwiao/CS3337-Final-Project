@@ -1,7 +1,8 @@
+from django import forms
 from django.core.validators import URLValidator
 from django.forms import ClearableFileInput, ModelForm, URLField
 
-from .models import Book
+from .models import Book, BookComment
 
 
 class BookForm(ModelForm):
@@ -29,3 +30,20 @@ class BookForm(ModelForm):
         widgets = {
             'picture': ClearableFileInput(attrs={'accept': 'image/*'}),
         }
+
+
+class BookCommentForm(ModelForm):
+    class Meta:
+        model = BookComment
+        fields = ['body']
+        labels = {'body': 'Your comment'}
+        widgets = {'body': forms.Textarea(attrs={'rows': 3})}
+
+
+class BookRatingForm(forms.Form):
+    score = forms.TypedChoiceField(
+        label='Your rating',
+        choices=[(score, f'{score} out of 5 stars') for score in range(1, 6)],
+        coerce=int,
+        widget=forms.RadioSelect(attrs={'class': 'visually-hidden'}),
+    )
