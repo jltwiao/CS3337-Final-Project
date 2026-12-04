@@ -69,13 +69,6 @@
                                 </a>
                             </li>
                         {% endfor %}
-                        {% if user.is_authenticated %}
-                            <li class="nav-item">
-                                <a href="{% url 'bookmarks' %}"
-                                   class="nav-link{% if request.resolver_match.url_name == 'bookmarks' %} active{% endif %}"
-                                   {% if request.resolver_match.url_name == 'bookmarks' %}aria-current="page"{% endif %}>Bookmarks</a>
-                            </li>
-                        {% endif %}
                     {% endblock sidenav %}
                 </ul>
 
