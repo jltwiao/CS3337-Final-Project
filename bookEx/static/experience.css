@@ -1,0 +1,436 @@
+/* Shared light/dark palette, icon controls, and optional seasonal effects. */
+:root {
+    color-scheme: light;
+    --experience-bg: #f1f3f5;
+    --experience-surface: #ffffff;
+    --experience-subtle: #f8f9fa;
+    --experience-hover: #e9ecef;
+    --experience-text: #212529;
+    --experience-label: #343a40;
+    --experience-muted: #5c636a;
+    --experience-border: #dee2e6;
+    --experience-input-border: #adb5bd;
+    --experience-link: #0a58ca;
+    --experience-link-hover: #084298;
+    --experience-focus: #0d6efd;
+    --experience-sent: #cfe2ff;
+    --experience-received: #e9ecef;
+    --experience-error-bg: #f8d7da;
+    --experience-error-text: #842029;
+    --experience-gold: #946200;
+    --experience-ambient-a: rgba(13, 110, 253, 0.055);
+    --experience-ambient-b: rgba(96, 135, 177, 0.045);
+    --experience-snow: #64899f;
+}
+
+html[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --experience-bg: #121820;
+    --experience-surface: #1d2633;
+    --experience-subtle: #222e3c;
+    --experience-hover: #2c3b4d;
+    --experience-text: #edf2f7;
+    --experience-label: #edf2f7;
+    --experience-muted: #b7c0ce;
+    --experience-border: #3a4655;
+    --experience-input-border: #69798c;
+    --experience-link: #8fc1ff;
+    --experience-link-hover: #c2ddff;
+    --experience-focus: #91c4ff;
+    --experience-sent: #193d64;
+    --experience-received: #303c4c;
+    --experience-error-bg: #4b252b;
+    --experience-error-text: #ffc9cf;
+    --experience-gold: #ffd17f;
+    --experience-ambient-a: rgba(69, 133, 219, 0.08);
+    --experience-ambient-b: rgba(110, 145, 189, 0.045);
+    --experience-snow: #e4f3ff;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--experience-bg);
+    color: var(--experience-text);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 8% 12%, var(--experience-ambient-a), transparent 48%),
+                radial-gradient(ellipse at 92% 86%, var(--experience-ambient-b), transparent 45%);
+    animation: ambient-breathe 20s ease-in-out infinite alternate;
+}
+
+.page-panel,
+.table-container,
+.message-box-container,
+.card.book-card {
+    background-color: var(--experience-surface);
+    border-color: var(--experience-border);
+    color: var(--experience-text);
+}
+
+.page-panel,
+.table-container,
+.message-box-container,
+.hero {
+    animation: panel-arrive 320ms ease-out both;
+}
+
+.page-header,
+.message-box-header,
+.form-alternative,
+.professional-table th,
+.professional-table td {
+    border-color: var(--experience-border);
+}
+
+.site-content h1,
+.message-box-header h1,
+.thread-card-body p,
+.message-text {
+    color: var(--experience-text);
+}
+
+.hero h1 {
+    color: #ffffff;
+}
+
+.page-description,
+.site-form .helptext,
+.thread-time,
+.message-meta,
+.professional-table .book-missing,
+.rating-stars label {
+    color: var(--experience-muted);
+}
+
+.site-content a:not(.btn):not(.thread-card) {
+    color: var(--experience-link);
+}
+
+.site-content a:not(.btn):not(.thread-card):hover {
+    color: var(--experience-link-hover);
+}
+
+.site-content .book-card a.book-card-title {
+    color: var(--experience-text);
+}
+
+.site-content a:focus-visible,
+.site-content button:focus-visible,
+.table-scroll:focus-visible {
+    outline: 3px solid var(--experience-focus);
+    outline-offset: 3px;
+}
+
+.site-form label,
+.message-compose-form label {
+    color: var(--experience-label);
+}
+
+.site-form input:not([type="hidden"]):not([type="submit"]),
+.site-form select,
+.site-form textarea,
+.message-compose-form textarea,
+.message-compose-form select,
+.hero-search input {
+    background-color: var(--experience-surface);
+    border-color: var(--experience-input-border);
+    color: var(--experience-text);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.site-content input::placeholder,
+.site-content textarea::placeholder {
+    color: var(--experience-muted);
+    opacity: 1;
+}
+
+.site-form input:focus-visible,
+.site-form select:focus-visible,
+.site-form textarea:focus-visible,
+.message-compose-form textarea:focus-visible,
+.message-compose-form select:focus-visible,
+.hero-search input:focus-visible {
+    border-color: var(--experience-focus);
+    outline-color: var(--experience-focus);
+}
+
+.site-form .errorlist {
+    background-color: var(--experience-error-bg);
+    color: var(--experience-error-text);
+}
+
+.empty-state,
+.thread-card,
+.message-thread-panel,
+.professional-table .book-picture,
+.professional-table .book-cover-placeholder,
+.book-card-noimg {
+    background-color: var(--experience-subtle);
+    border-color: var(--experience-border);
+}
+
+.empty-state,
+.professional-table .book-cover-placeholder,
+.book-card-noimg {
+    color: var(--experience-muted);
+}
+
+.thread-card {
+    color: var(--experience-text);
+}
+
+.professional-table tbody tr:nth-child(even) {
+    background-color: var(--experience-subtle);
+}
+
+.professional-table tbody tr:hover {
+    background-color: var(--experience-hover);
+}
+
+.message-bubble.sent {
+    background-color: var(--experience-sent);
+}
+
+.message-bubble.received {
+    background-color: var(--experience-received);
+}
+
+.rating-stars input:focus-visible + label {
+    outline-color: var(--experience-focus);
+}
+
+html[data-bs-theme="dark"] .site-content .btn-outline-primary {
+    --bs-btn-color: #8fc1ff;
+    --bs-btn-border-color: #8fc1ff;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #0a58ca;
+    --bs-btn-hover-border-color: #0a58ca;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #0a58ca;
+    --bs-btn-active-border-color: #0a58ca;
+}
+
+html[data-bs-theme="dark"] .site-content .btn-outline-secondary {
+    --bs-btn-color: #cbd5e1;
+    --bs-btn-border-color: #77879a;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #3b4b60;
+    --bs-btn-hover-border-color: #8c9db2;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #3b4b60;
+}
+
+html[data-bs-theme="dark"] .site-content .btn-outline-danger {
+    --bs-btn-color: #ff9dab;
+    --bs-btn-border-color: #e98190;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #a72f41;
+    --bs-btn-hover-border-color: #ff9dab;
+}
+
+/* Native icon toggle buttons keep the navigation compact at every width. */
+.display-preferences {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.display-preferences[hidden] {
+    display: none;
+}
+
+.preference-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    border: 1px solid #56616c;
+    border-radius: 12px;
+    background: #2b333c;
+    color: #e2e8ef;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease,
+                color 160ms ease, transform 160ms ease;
+}
+
+.preference-toggle:hover {
+    border-color: #a8b7c5;
+    background: #37414a;
+}
+
+.preference-toggle:focus-visible {
+    outline: 3px solid #b9dcff;
+    outline-offset: 3px;
+}
+
+.preference-icon {
+    display: block;
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    line-height: 1;
+}
+
+.preference-toggle[aria-pressed="true"] {
+    border-color: #8bbcff;
+    background: #253e5c;
+    color: #c8e1ff;
+}
+
+.preference-toggle[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.preference-sun,
+html[data-bs-theme="dark"] .preference-moon {
+    display: none;
+}
+
+html[data-bs-theme="dark"] .preference-sun {
+    display: block;
+}
+
+@media (min-width: 1200px) {
+    .navbar .offcanvas-body {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    .navbar .main-navigation {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .display-preferences {
+        margin-top: 16px;
+    }
+}
+
+/* Short, local feedback; scrolling and content availability remain native. */
+.site-content .btn,
+.back-to-top {
+    transition: transform 160ms ease, background-color 160ms ease,
+                border-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.professional-table tbody tr {
+    transition: background-color 160ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .site-content .btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .site-content .btn:active {
+        transform: translateY(0);
+    }
+
+    .book-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* Decorative only: contained snowfall never changes document scrolling. */
+.snow-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snow-layer[hidden],
+html:not([data-christmas="true"]) .snow-layer {
+    display: none;
+}
+
+.snowflake {
+    position: absolute;
+    top: -24px;
+    left: var(--snow-start, 50vw);
+    color: var(--experience-snow);
+    font-family: Arial, sans-serif;
+    font-size: var(--snow-size, 14px);
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(208, 233, 255, 0.35);
+    user-select: none;
+    animation: snow-fall var(--snow-duration, 6s) linear var(--snow-delay, 0s) both;
+}
+
+html[data-christmas="true"] {
+    --experience-ambient-a: rgba(42, 143, 101, 0.075);
+    --experience-ambient-b: rgba(180, 79, 73, 0.05);
+}
+
+html[data-christmas="true"] .hero {
+    background: linear-gradient(135deg, #123e32 0%, #17624f 64%, #652f3f 100%);
+}
+
+html[data-christmas="true"] #christmas-toggle {
+    border-color: #99d8bd;
+    background-color: #214b3c;
+    color: #bdebd4;
+}
+
+@keyframes panel-arrive {
+    from { opacity: 0.96; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ambient-breathe {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+@keyframes snow-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    12% { opacity: 0.7; }
+    85% { opacity: 0.7; }
+    100% { opacity: 0; transform: translate3d(var(--snow-drift, 24px), calc(100vh + 48px), 0) rotate(170deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .snow-layer {
+        display: none !important;
+    }
+
+    .book-card:hover,
+    .book-card:hover .book-card-img,
+    .site-content .btn:hover,
+    .site-content .btn:active {
+        transform: none !important;
+    }
+}
