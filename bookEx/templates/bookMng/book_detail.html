@@ -1,131 +1,121 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ book.name }} | Book Exchange{% endblock title %}
 
 {% block content %}
-<div class="book-detail-page">
-  <nav class="book-breadcrumb" aria-label="Breadcrumb">
-    <a href="{% url 'displaybooks' %}">← Back to Books</a>
-    <span aria-hidden="true">/</span><span>Book detail</span>
-  </nav>
-  <article class="book-detail-hero" aria-labelledby="book-title">
-    <div class="book-detail-cover">
-      {% if book.cover_url %}
-        <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="240" height="336">
-      {% else %}
-        <div class="book-cover-placeholder">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M24 12c-6-5-13-5-19-3v29c6-2 13-2 19 3 6-5 13-5 19-3V9c-6-2-13-2-19 3Zm0 0v29"/></svg>
-          <span>No cover available</span>
-        </div>
-      {% endif %}
+  <div class="table-container">
+    <div class="page-header">
+      <div>
+        <h1>Book Detail</h1>
+        <p class="page-description">{{ book.name }}</p>
+      </div>
+      <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">Back to Books</a>
     </div>
-    <div class="book-detail-info">
-      <p class="book-detail-eyebrow">THE BOOK EXCHANGE</p>
-      <h1 id="book-title">{{ book.name }}</h1>
-      <p class="book-detail-author"><span class="visually-hidden">Author: </span>by {{ book.author|default:"Not provided" }}</p>
-      <a class="book-detail-rating-link" href="#ratings">
-        <svg class="book-inline-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.2-.9Z"/></svg>
-        {% if rating_summary.count %}
-          <strong>{{ rating_summary.average|floatformat:1 }} / 5</strong><span>({{ rating_summary.count }} rating{{ rating_summary.count|pluralize }})</span>
+    <div class="table-scroll" role="region" aria-label="Book details" tabindex="0">
+      <table class="professional-table book-table">
+        <thead>
+          <tr>
+            <th scope="col">Cover</th>
+            <th scope="col">Book Name</th>
+            <th scope="col">Author</th>
+            <th scope="col">Book Price</th>
+            <th scope="col">Seller</th>
+            <th scope="col">Post Date</th>
+            <th scope="col">Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              {% if book.cover_url %}
+                <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140">
+              {% else %}
+                <span class="book-cover-placeholder">No cover available</span>
+              {% endif %}
+            </td>
+            <td>{{ book.name }}</td>
+            <td>{{ book.author|default:"Not provided" }}</td>
+            <td class="book-price">${{ book.price|floatformat:2 }}</td>
+            <td>{{ book.username|default:"Not provided" }}</td>
+            <td>{{ book.publishdate|date:"M j, Y" }}</td>
+            <td>
+              {% if book.reference_url %}
+                <a class="book-reference" href="{{ book.reference_url }}" target="_blank" rel="noopener noreferrer" aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference ↗</a>
+              {% else %}
+                <span class="book-missing">Not provided</span>
+              {% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% if user.is_authenticated %}
+      <form method="post" class="mt-3">
+        {% csrf_token %}
+        {% if is_bookmarked %}
+          <button type="submit" class="btn btn-primary" name="action" value="unbookmark" aria-label="Remove bookmark" title="Remove bookmark">
+            <i class="bi bi-bookmark-fill" aria-hidden="true"></i>
+          </button>
         {% else %}
-          <span>No ratings yet · Be the first to rate</span>
+          <button type="submit" class="btn btn-outline-secondary" name="action" value="bookmark" aria-label="Bookmark this book" title="Bookmark this book">
+            <i class="bi bi-bookmark" aria-hidden="true"></i>
+          </button>
         {% endif %}
-      </a>
-      <div class="book-detail-price"><strong>${{ book.price|floatformat:2 }}</strong><span>USD</span></div>
-      <dl class="book-detail-meta">
-        <div><dt>Seller</dt><dd>{{ book.username|default:"Not provided" }}</dd></div>
-        <div><dt>Post Date</dt><dd><time datetime="{{ book.publishdate|date:'Y-m-d' }}">{{ book.publishdate|date:"M j, Y" }}</time></dd></div>
-        <div><dt>Reference</dt><dd>
-          {% if book.reference_url %}
-            <a class="book-reference" href="{{ book.reference_url }}" target="_blank" rel="noopener noreferrer" aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference ↗</a>
-          {% else %}<span class="book-missing">Not provided</span>{% endif %}
-        </dd></div>
-      </dl>
-      <div class="book-detail-actions">
-        {% if book.username and book.username != user %}
-          <a class="btn btn-primary" href="{% url 'compose_message' %}?user_id={{ book.username_id }}">Message seller <span aria-hidden="true">↗</span></a>
-        {% elif book.username == user %}
-          <a class="btn btn-primary" href="{% url 'mybooks' %}">Manage my books</a>
-        {% endif %}
-        {% if user.is_authenticated %}
-          <form method="post">
-            {% csrf_token %}
-            {% if is_bookmarked %}
-              <button type="submit" class="btn btn-outline-secondary book-bookmark is-saved" name="action" value="unbookmark" aria-label="Remove bookmark" title="Remove bookmark">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg> Saved
-              </button>
-            {% else %}
-              <button type="submit" class="btn btn-outline-secondary book-bookmark" name="action" value="bookmark" aria-label="Bookmark this book" title="Bookmark this book">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg> Save book
-              </button>
-            {% endif %}
-          </form>
-        {% endif %}
-      </div>
-      {% if not user.is_authenticated %}<p class="book-detail-login"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in</a> to bookmark, rate, or comment.</p>{% endif %}
-    </div>
-  </article>
-  <div class="book-detail-community">
-    <section class="book-detail-panel book-ratings-panel" id="ratings" aria-labelledby="ratings-heading">
-      <div class="book-section-heading"><h2 id="ratings-heading">Ratings</h2><span>From the community</span></div>
-      <div class="book-rating-summary">
-        <div class="book-rating-number"><strong>{% if rating_summary.count %}{{ rating_summary.average|floatformat:1 }}{% else %}—{% endif %}</strong> <span>/ 5</span></div>
-        <div>
-          <div class="book-rating-display" aria-hidden="true">
-            <div class="book-rating-track">{% for star in "12345" %}{% include "bookMng/includes/star.html" %}{% endfor %}</div>
-            <div class="book-rating-fill" style="width: {% widthratio rating_summary.average|default:0 5 100 %}%"><div>{% for star in "12345" %}{% include "bookMng/includes/star.html" %}{% endfor %}</div></div>
-          </div>
-          <p>{% if rating_summary.count %}{{ rating_summary.count }} rating{{ rating_summary.count|pluralize }}{% else %}No ratings yet.{% endif %}</p>
-        </div>
-      </div>
-      {% if user.is_authenticated %}
-        <form method="post" class="book-rating-form">
-          {% csrf_token %}<input type="hidden" name="action" value="rate">
-          <fieldset class="rating-field">
-            <legend>{{ rating_form.score.label }}</legend>
-            <p id="rating-help" class="book-form-hint">Select a star, then save your rating.</p>
-            <div id="rating-errors">{{ rating_form.score.errors }}</div>
-            <div class="rating-stars">
-              {% for star in rating_form.score %}
-                {{ star.tag }}
-                <label for="{{ star.id_for_label }}" title="{{ star.choice_label }}">
-                  {% include "bookMng/includes/star.html" %}
-                  <span class="rating-star-number" aria-hidden="true">{{ forloop.counter }}</span>
-                  <span class="visually-hidden">{{ star.choice_label }}</span>
-                </label>
-              {% endfor %}
-            </div>
-          </fieldset>
-          <button class="btn btn-primary" type="submit">{% if user_rating %}Update rating{% else %}Save Rating{% endif %}</button>
-          {% if user_rating %}<p class="book-rating-saved">Your saved rating: <strong>{{ user_rating.score }} / 5</strong></p>{% endif %}
-        </form>
+      </form>
+    {% else %}
+      <p class="mt-3"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in</a> to bookmark, rate, or comment.</p>
+    {% endif %}
+
+    <section class="mt-4 border-top pt-3">
+      <h2 class="h4">Ratings</h2>
+      {% if rating_summary.count %}
+        <p>{{ rating_summary.average|floatformat:1 }} / 5 from {{ rating_summary.count }} rating{{ rating_summary.count|pluralize }}</p>
       {% else %}
-        <p class="book-rating-invite"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to rate this book</a> and help other readers.</p>
+        <p>No ratings yet.</p>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="rate">
+<fieldset class="mb-2">
+    <legend class="h6">{{ rating_form.score.label }}</legend>
+    {{ rating_form.score.errors }}
+<div class="rating-stars">
+    {# reversed ensures CSS ~ sibling selector highlights stars to the left #}
+    {% for star in rating_form.score reversed %}
+        {{ star.tag }}
+        <label for="{{ star.id_for_label }}">
+            <span aria-hidden="true">★</span>
+            <span class="visually-hidden">{{ star.choice_label }}</span>
+        </label>
+    {% endfor %}
+</div>
+</fieldset>
+
+          <button class="btn btn-primary" type="submit">Save Rating</button>
+        </form>
       {% endif %}
     </section>
-    <section class="book-detail-panel book-comments-panel" aria-labelledby="comments-heading">
-      <div class="book-section-heading"><h2 id="comments-heading">Comments</h2><span>Join the conversation</span></div>
+
+    <section class="mt-4 border-top pt-3">
+      <h2 class="h4">Comments</h2>
       {% if user.is_authenticated %}
-        <form method="post" class="site-form book-comment-form">
-          {% csrf_token %}<input type="hidden" name="action" value="comment">
+        <form method="post" class="site-form mb-3">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="comment">
           {{ comment_form.as_p }}
           <button class="btn btn-primary" type="submit">Post Comment</button>
         </form>
       {% endif %}
-      <div class="book-comment-list">
-        {% for comment in comments %}
-          <article class="book-comment">
-            <div class="book-comment-avatar" aria-hidden="true">{{ comment.user.username|first|upper }}</div>
-            <div class="book-comment-content">
-              <div class="book-comment-heading"><strong>{{ comment.user.username }}</strong><time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"M j, Y" }}</time></div>
-              <div class="book-comment-body">{{ comment.body|linebreaksbr }}</div>
-            </div>
-          </article>
-        {% empty %}
-          <div class="book-comments-empty"><p>No comments yet.</p><span>Start a conversation about this book.</span></div>
-        {% endfor %}
-      </div>
+      {% for comment in comments %}
+        <article class="border rounded p-3 mb-2">
+          <strong>{{ comment.user.username }}</strong>
+          <div class="text-break">{{ comment.body|linebreaksbr }}</div>
+        </article>
+      {% empty %}
+        <p>No comments yet.</p>
+      {% endfor %}
     </section>
   </div>
-</div>
 {% endblock content %}
