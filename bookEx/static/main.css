@@ -7,7 +7,7 @@
 
 /* Page layout */
 body {
-    font-family: Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -72,7 +72,7 @@ body {
     color: #ced4da;
     text-decoration: none;
     padding: 10px 14px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-weight: 500;
     white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -120,8 +120,8 @@ body {
     padding: 28px;
     background: #ffffff;
     border: 1px solid #dee2e6;
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(33, 37, 41, 0.06);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
 }
 
 .page-panel.form-panel {
@@ -145,13 +145,20 @@ body {
     color: #212529;
     font-size: clamp(1.5rem, 3vw, 1.875rem);
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
     overflow-wrap: anywhere;
+}
+
+.site-content h2,
+.site-content h3 {
+    letter-spacing: -0.025em;
 }
 
 .page-description {
     margin: 8px 0 0;
     color: #5c636a;
+    line-height: 1.6;
 }
 
 .site-content a:not(.btn):not(.thread-card) {
@@ -171,8 +178,9 @@ body {
 
 .site-content .btn {
     padding: 10px 18px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 600;
+    line-height: 1.45;
 }
 
 .page-actions {
@@ -204,7 +212,7 @@ body {
     min-height: 44px;
     padding: 10px 12px;
     border: 1px solid #adb5bd;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: #fff;
     color: #212529;
     font: inherit;
@@ -224,28 +232,6 @@ body {
     resize: vertical;
 }
 
-.rating-stars label {
-    padding: 0 0.2em;
-    color: #5c636a;
-    cursor: pointer;
-    font-size: 1.75rem;
-}
-
-.rating-stars label::before {
-    content: "☆" / "";
-}
-
-.rating-stars input:checked + label::before,
-.rating-stars label:has(~ input:checked)::before {
-    content: "★" / "";
-    color: #946200;
-}
-
-.rating-stars input:focus-visible + label {
-    outline: 2px solid #0d6efd;
-    border-radius: 4px;
-}
-
 .site-form .helptext {
     display: block;
     margin-top: 6px;
@@ -260,7 +246,7 @@ body {
 
 .site-form .errorlist {
     padding: 12px 12px 12px 30px;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #f8d7da;
     color: #842029;
 }
@@ -275,7 +261,7 @@ body {
     padding: 32px 20px;
     text-align: center;
     border: 1px dashed #adb5bd;
-    border-radius: 8px;
+    border-radius: 12px;
     background: #f8f9fa;
     color: #5c636a;
 }
@@ -283,6 +269,30 @@ body {
 .site-notices {
     max-width: 1100px;
     margin: 0 auto 20px;
+}
+
+/* Messages use the same soft surfaces and corners as book listings. */
+.site-content .thread-card {
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.site-content .thread-card:hover,
+.site-content .thread-card:focus-visible {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.045);
+}
+
+.site-content .thread-username {
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.site-content .message-thread-panel {
+    border-radius: 16px;
+}
+
+.site-content .message-bubble {
+    border-radius: 16px;
 }
 
 @media (max-width: 575.98px) {
@@ -301,7 +311,7 @@ body {
     max-width: 1100px;
     margin: 0 auto 28px;
     padding: 56px 32px;
-    border-radius: 16px;
+    border-radius: 18px;
     color: #fff;
     text-align: center;
     background: linear-gradient(135deg, #212529 0%, #0d6efd 100%);
@@ -346,7 +356,7 @@ body {
 
 .book-card {
     border: 1px solid #dee2e6;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

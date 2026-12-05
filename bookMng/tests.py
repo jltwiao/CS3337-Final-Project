@@ -10,7 +10,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .forms import BookForm
-from .models import Book
+from .models import Book, BookComment, BookRating
 
 
 class PageElements(HTMLParser):
@@ -168,15 +168,28 @@ class BookDisplayTests(TestCase):
                 self.assertNotContains(response, 'javascript:')
                 self.assertContains(response, 'Not provided')
 
-    def test_empty_lists_preserve_their_full_table_structure(self):
-        for route, colspan, message in [
-            ('displaybooks', '7', 'No books have been posted yet.'),
-            ('mybooks', '8', 'You have not posted any books yet.'),
+    def test_empty_lists_offer_a_clear_next_step(self):
+        for route, message in [
+            ('displaybooks', 'No books have been posted yet.'),
+            ('mybooks', 'You have not posted any books yet.'),
         ]:
             with self.subTest(route=route):
                 response = self.client.get(reverse(route))
                 self.assertContains(response, message)
-                self.assertContains(response, f'colspan="{colspan}"')
+                self.assertContains(response, 'Share a book')
+                self.assertNotContains(response, '<table')
+
+    def test_book_collections_link_to_details_and_preserve_owner_delete_form(self):
+        book = self.create_book()
+        for route in ['displaybooks', 'mybooks', 'search_books']:
+            with self.subTest(route=route):
+                response = self.client.get(reverse(route), {'q': book.name})
+                self.assertNotContains(response, '<table')
+                self.assertContains(response, 'class="book-list"')
+                self.assertContains(response, f'href="{reverse("book_detail", args=[book.pk])}"')
+        response = self.client.get(reverse('mybooks'))
+        self.assertContains(response, f'action="{reverse("book_delete", args=[book.pk])}"')
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
 
     def test_search_matches_title_author_and_seller_case_insensitively(self):
         book = self.create_book(name='Designing Databases', author='Morgan Writer')
@@ -211,7 +224,8 @@ class BookDisplayTests(TestCase):
         self.assertEqual(list(response.context['books']), [])
         self.assertContains(response, '0 results')
         self.assertContains(response, 'No books found.')
-        self.assertContains(response, 'colspan="7"')
+        self.assertNotContains(response, '<table')
+        self.assertContains(response, 'Clear search')
 
     def test_about_page_preserves_team_and_course_with_shared_navigation(self):
         response = self.client.get(reverse('aboutus'))
@@ -227,3 +241,83 @@ class BookDisplayTests(TestCase):
         elements = PageElements(response.content.decode())
         self.assertTrue(elements.with_class('nav', 'navbar'))
         self.assertEqual(elements.with_class('nav', 'sidebar'), [])
+
+
+class BookInteractionTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.seller = get_user_model().objects.create_user(username='rating_seller')
+        cls.reader = get_user_model().objects.create_user(username='rating_reader')
+        cls.book = Book.objects.create(
+            name='A Book Worth Discussing', author='Morgan Writer', price='18.50',
+            picture='', web='', username=cls.seller,
+        )
+        cls.url = reverse('book_detail', args=[cls.book.pk])
+
+    def setUp(self):
+        self.client.force_login(self.reader)
+
+    def test_detail_exposes_five_labelled_native_rating_choices(self):
+        response = self.client.get(self.url)
+        self.assertNotContains(response, '<table')
+        self.assertContains(response, 'No ratings yet.')
+        self.assertContains(response, f'?user_id={self.seller.pk}')
+        elements = PageElements(response.content.decode()).elements
+        choices = [attrs for tag, attrs in elements if tag == 'input' and attrs.get('name') == 'rating-score']
+        self.assertEqual([choice['value'] for choice in choices], ['1', '2', '3', '4', '5'])
+        labels = {attrs.get('for') for tag, attrs in elements if tag == 'label'}
+        for choice in choices:
+            self.assertEqual(choice['type'], 'radio')
+            self.assertIn(choice['id'], labels)
+            self.assertIn('rating-help', choice.get('aria-describedby', ''))
+
+    def test_saving_then_updating_rating_preserves_one_rating_per_reader(self):
+        for score in [2, 5]:
+            with self.subTest(score=score):
+                response = self.client.post(self.url, {'action': 'rate', 'rating-score': score}, follow=True)
+                self.assertRedirects(response, self.url)
+                self.assertContains(response, 'Your rating has been saved.')
+                self.assertContains(response, 'Update rating')
+                self.assertEqual(BookRating.objects.filter(book=self.book, user=self.reader).count(), 1)
+                self.assertEqual(BookRating.objects.get(book=self.book, user=self.reader).score, score)
+                self.assertEqual(response.context['rating_form']['score'].value(), score)
+
+    def test_invalid_rating_leaves_saved_rating_and_comments_intact(self):
+        BookRating.objects.create(book=self.book, user=self.reader, score=4)
+        BookComment.objects.create(book=self.book, user=self.seller, body='A helpful reference.')
+        for score in ['', '0', '6', 'not-a-number']:
+            with self.subTest(score=score):
+                response = self.client.post(self.url, {'action': 'rate', 'rating-score': score})
+                self.assertEqual(response.status_code, 400)
+                self.assertIn('score', response.context['rating_form'].errors)
+                self.assertEqual(BookRating.objects.get(book=self.book, user=self.reader).score, 4)
+                self.assertContains(response, 'A helpful reference.', status_code=400)
+
+    def test_another_readers_rating_is_not_selected_as_your_rating(self):
+        BookRating.objects.create(book=self.book, user=self.seller, score=5)
+        response = self.client.get(self.url)
+        self.assertIsNone(response.context['rating_form']['score'].value())
+        self.assertContains(response, 'Save Rating')
+        self.assertNotContains(response, 'Your saved rating:')
+
+    def test_bookmark_and_comment_forms_still_work(self):
+        self.assertRedirects(self.client.post(self.url, {'action': 'bookmark'}), self.url)
+        self.assertTrue(self.book.bookmarked_by.filter(pk=self.reader.pk).exists())
+        self.assertRedirects(self.client.post(self.url, {'action': 'unbookmark'}), self.url)
+        self.assertFalse(self.book.bookmarked_by.filter(pk=self.reader.pk).exists())
+        response = self.client.post(self.url, {
+            'action': 'comment', 'comment-body': 'A useful book. <script>unsafe()</script>',
+        }, follow=True)
+        self.assertContains(response, '&lt;script&gt;unsafe()&lt;/script&gt;')
+        self.assertNotContains(response, '<script>unsafe()</script>')
+        self.assertEqual(self.book.comments.get().user, self.reader)
+
+    def test_guest_can_read_detail_and_is_prompted_to_log_in_to_rate(self):
+        self.client.logout()
+        response = self.client.get(self.url)
+        self.assertContains(response, 'Log in to rate this book')
+        self.assertNotContains(response, 'name="rating-score"')
+        response = self.client.post(self.url, {'action': 'rate', 'rating-score': 5})
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(response.url.startswith(reverse('login') + '?next='))
+        self.assertFalse(BookRating.objects.exists())

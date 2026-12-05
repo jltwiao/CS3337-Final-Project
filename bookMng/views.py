@@ -98,6 +98,7 @@ def book_detail(request, book_id):
                 BookRating.objects.update_or_create(
                     book=book, user=request.user, defaults={'score': rating_form.cleaned_data['score']},
                 )
+                messages.success(request, 'Your rating has been saved.')
                 return redirect('book_detail', book_id=book.pk)
         elif action in ('bookmark', 'unbookmark'):
             if action == 'bookmark':
@@ -114,6 +115,7 @@ def book_detail(request, book_id):
         'rating_summary': book.ratings.aggregate(average=Avg('score'), count=Count('id')),
         'comment_form': comment_form,
         'rating_form': rating_form,
+        'user_rating': user_rating,
         'is_bookmarked': request.user.is_authenticated and book.bookmarked_by.filter(pk=request.user.pk).exists(),
     }, status=400 if request.method == 'POST' else 200)
 

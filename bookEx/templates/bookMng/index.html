@@ -21,34 +21,42 @@
     </div>
 </section>
 
-<section class="page-panel recent-strip">
-    <div class="page-header">
+<section class="page-panel catalogue-panel recent-strip" aria-labelledby="recent-heading">
+    <div class="page-header catalogue-header">
         <div>
-            <h2 class="h3 mb-1">Recently added</h2>
+            <p class="catalogue-eyebrow">Fresh on the shelf</p>
+            <h2 id="recent-heading" class="h3 mb-1">Recently added</h2>
             <p class="page-description">The newest listings from the community.</p>
         </div>
         <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">View all</a>
     </div>
 
-    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+    <ul class="catalogue-shelf" role="list" aria-label="Recently added books">
         {% for book in recent_books %}
-        <div class="col">
-            <div class="card book-card h-100">
+        <li>
+            <article class="catalogue-shelf-card" aria-labelledby="recent-book-{{ book.id }}">
+                <div class="catalogue-shelf-cover">
                 {% if book.cover_url %}
-                    <img src="{{ book.cover_url }}" class="card-img-top book-card-img" alt="Cover of {{ book.name }}" loading="lazy">
+                    <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140" loading="lazy">
                 {% else %}
-                    <div class="book-card-img book-card-noimg">No cover</div>
+                    <span class="book-cover-placeholder catalogue-cover-placeholder">
+                        {% include "bookMng/includes/book_placeholder.html" %}
+                        <span>No cover available</span>
+                    </span>
                 {% endif %}
-                <div class="card-body p-2">
-                    <a class="book-card-title stretched-link" href="{% url 'book_detail' book.id %}">{{ book.name }}</a>
-                    <div class="small text-muted text-truncate">{{ book.author|default:"Unknown author" }}</div>
-                    <div class="book-price fw-bold mt-1">${{ book.price|floatformat:2 }}</div>
                 </div>
-            </div>
-        </div>
+                <h3 id="recent-book-{{ book.id }}"><a class="book-list-title" href="{% url 'book_detail' book.id %}">{{ book.name }}</a></h3>
+                <p class="catalogue-shelf-author">{{ book.author|default:"Not provided" }}</p>
+                <p class="catalogue-shelf-price">${{ book.price|floatformat:2 }}</p>
+            </article>
+        </li>
         {% empty %}
-        <div class="col-12"><p class="empty-state">No books posted yet. Be the first!</p></div>
+        <li class="empty-state catalogue-empty catalogue-shelf-empty">
+            {% include "bookMng/includes/book_placeholder.html" %}
+            <p>No books posted yet. Be the first!</p>
+            <a class="btn btn-outline-primary" href="{% url 'postbook' %}">Share a book</a>
+        </li>
         {% endfor %}
-    </div>
+    </ul>
 </section>
 {% endblock content %}

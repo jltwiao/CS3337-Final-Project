@@ -3,71 +3,34 @@
 {% block title %}Search Books | Book Exchange{% endblock title %}
 
 {% block content %}
-  <div class="table-container">
-    <div class="page-header">
+  <section class="page-panel catalogue-panel" aria-labelledby="search-heading">
+    <div class="page-header catalogue-header">
       <div>
-        <h1>Search Books</h1>
-        <p class="page-description">Find books by title, author, or seller.</p>
+        <p class="catalogue-eyebrow">Find your next read</p>
+        <h1 id="search-heading">Search Books</h1>
+        <p class="page-description">A title you love, an author you follow, or a seller you know.</p>
       </div>
+      <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">Browse all books</a>
     </div>
-    <form method="get" action="{% url 'search_books' %}" class="site-form mb-4" role="search">
-      <p>
+    <form method="get" action="{% url 'search_books' %}" class="site-form catalogue-search" role="search">
+      <div class="catalogue-search-field">
         <label for="book-search">Title, author, or seller</label>
-        <input type="search" id="book-search" name="q" value="{{ query }}" placeholder="Search for a book">
-      </p>
-      <button type="submit" class="btn btn-primary">Search</button>
-    </form>
-
-    {% if query %}
-      <p role="status">{{ books|length }} result{{ books|length|pluralize }} for "{{ query }}"</p>
-      <div class="table-scroll" role="region" aria-label="Search results" tabindex="0">
-        <table class="professional-table book-table">
-          <thead>
-            <tr>
-              <th scope="col">Cover</th>
-              <th scope="col">Book Name</th>
-              <th scope="col">Author</th>
-              <th scope="col">Book Price</th>
-              <th scope="col">Seller</th>
-              <th scope="col">Post Date</th>
-              <th scope="col">Reference</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for book in books %}
-            <tr>
-              <td>
-                {% if book.cover_url %}
-                  <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140" loading="lazy">
-                {% else %}
-                  <span class="book-cover-placeholder">No cover available</span>
-                {% endif %}
-              </td>
-              <td><a href="{% url 'book_detail' book.id %}">{{ book.name }}</a></td>
-              <td>{{ book.author|default:"Not provided" }}</td>
-              <td class="book-price">${{ book.price|floatformat:2 }}</td>
-              <td>{{ book.username|default:"Not provided" }}</td>
-              <td>{{ book.publishdate|date:"M j, Y" }}</td>
-              <td>
-                {% if book.reference_url %}
-                  <a class="book-reference" href="{{ book.reference_url }}" target="_blank" rel="noopener noreferrer" aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference ↗</a>
-                {% else %}
-                  <span class="book-missing">Not provided</span>
-                {% endif %}
-              </td>
-            </tr>
-            {% empty %}
-            <tr>
-              <td colspan="7" class="empty-state">No books found. Try another title, author, or seller.</td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+        <input type="search" id="book-search" name="q" value="{{ query }}" placeholder="What are you looking for?">
       </div>
+      <button type="submit" class="btn btn-primary">Search books <span aria-hidden="true">→</span></button>
+    </form>
+    {% if query %}
+      <div class="catalogue-toolbar">
+        <p role="status">{{ books|length }} result{{ books|length|pluralize }} for <strong>“{{ query }}”</strong></p>
+        <a href="{% url 'search_books' %}">Clear search</a>
+      </div>
+      {% include "bookMng/includes/book_list.html" with list_label="Search results" empty_message="No books found. Try another title, author, or seller." %}
     {% else %}
-      <div class="empty-state">
-        <p class="mb-0">Enter a title, author, or seller above to search the book listings.</p>
+      <div class="empty-state catalogue-empty">
+        {% include "bookMng/includes/book_placeholder.html" %}
+        <h2>Start with a little curiosity.</h2>
+        <p>Enter a title, author, or seller above to search the book listings.</p>
       </div>
     {% endif %}
-  </div>
+  </section>
 {% endblock content %}

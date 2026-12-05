@@ -45,5 +45,8 @@ class BookRatingForm(forms.Form):
         label='Your rating',
         choices=[(score, f'{score} out of 5 stars') for score in range(1, 6)],
         coerce=int,
-        widget=forms.RadioSelect(attrs={'class': 'visually-hidden'}),
+        widget=forms.RadioSelect(attrs={
+            'class': 'visually-hidden',
+            'aria-describedby': 'rating-help rating-errors',
+        }),
     )
