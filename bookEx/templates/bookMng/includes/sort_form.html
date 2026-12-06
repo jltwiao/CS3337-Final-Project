@@ -1,0 +1,26 @@
+{% if books or filters_active %}
+<form method="get" class="catalogue-sort">
+  {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+  <div class="catalogue-sort-field">
+    <label for="sort-select">Sort by</label>
+    <select id="sort-select" name="sort" onchange="this.form.submit()">
+      {% for value, label in sort_choices %}
+        <option value="{{ value }}"{% if value == sort %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="catalogue-sort-field">
+    <label for="{{ filter_form.min_price.id_for_label }}">Price</label>
+    {{ filter_form.min_price }}
+    <span aria-hidden="true">–</span>
+    <label class="visually-hidden" for="{{ filter_form.max_price.id_for_label }}">{{ filter_form.max_price.label }}</label>
+    {{ filter_form.max_price }}
+  </div>
+  <div class="catalogue-sort-field">
+    <label for="{{ filter_form.min_rating.id_for_label }}">Rating</label>
+    {{ filter_form.min_rating }}
+  </div>
+  <button type="submit" class="btn btn-outline-secondary btn-sm">Apply</button>
+  {% if filters_active %}<a class="catalogue-clear-filters" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}sort={{ sort }}">Clear filters</a>{% endif %}
+</form>
+{% endif %}
