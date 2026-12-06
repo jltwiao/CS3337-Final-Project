@@ -1,3 +1,4 @@
 /db.sqlite3
 /bookEx/static/uploads/
 __pycache__/
+.idea
