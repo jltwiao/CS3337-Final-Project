@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}My Books | Book Exchange{% endblock title %}
+
+{% block content %}
+    <section class="page-panel catalogue-panel" aria-labelledby="mybooks-heading">
+        <div class="page-header catalogue-header">
+            <div>
+                <p class="catalogue-eyebrow">Your personal shelf</p>
+                <h1 id="mybooks-heading">My Books</h1>
+                <p class="page-description">Good books deserve another reader. Manage the ones you have shared.</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'postbook' %}"><span aria-hidden="true">＋</span> Post a Book</a>
+        </div>
+        <div class="catalogue-toolbar">
+            <p>{{ total_count }} book{{ total_count|pluralize }} posted by you</p>
+            {% include "bookMng/includes/sort_form.html" %}
+        </div>
+        {% include "bookMng/includes/book_list.html" with list_label="Your books" can_manage=True empty_message="You have not posted any books yet." %}
+    </section>
+{% endblock content %}

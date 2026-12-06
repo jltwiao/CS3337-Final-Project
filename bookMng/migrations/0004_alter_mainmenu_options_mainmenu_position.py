@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('bookMng', '0003_messagethread_privatemessage_and_more'),
     ]

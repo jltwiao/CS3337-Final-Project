@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("bookMng", "0004_alter_mainmenu_options_mainmenu_position"),
     ]

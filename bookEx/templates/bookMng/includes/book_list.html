@@ -1,66 +1,88 @@
 {% if books %}
-  <ul class="book-list" role="list" aria-label="{{ list_label }}">
-    {% for book in books %}
-      <li class="book-list-item">
-        <article class="book-list-entry" aria-labelledby="book-title-{{ book.id }}">
-          <div class="book-list-cover">
-            {% if book.cover_url %}
-              <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140" loading="lazy">
-            {% else %}
-              <span class="book-cover-placeholder catalogue-cover-placeholder">
+    <ul class="book-list" role="list" aria-label="{{ list_label }}">
+        {% for book in books %}
+            <li class="book-list-item">
+                <article class="book-list-entry" aria-labelledby="book-title-{{ book.id }}">
+                    <div class="book-list-cover">
+                        {% if book.cover_url %}
+                            <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}"
+                                 width="100" height="140" loading="lazy">
+                        {% else %}
+                            <span class="book-cover-placeholder catalogue-cover-placeholder">
                 {% include "bookMng/includes/book_placeholder.html" %}
                 <span>No cover available</span>
               </span>
-            {% endif %}
-          </div>
-          <div class="book-list-information">
-            <h2 id="book-title-{{ book.id }}"><a class="book-list-title" href="{% url 'book_detail' book.id %}">{{ book.name }}</a>{% if book.is_sold %} <span class="sold-badge">Sold</span>{% endif %}</h2>
-            <p class="book-list-author"><span class="visually-hidden">Author: </span>by {{ book.author|default:"Not provided" }}</p>
-            <p class="book-list-rating">
-              {% if book.rating_count %}
-                <span aria-hidden="true">★ {{ book.average_rating|floatformat:1 }} ({{ book.rating_count }})</span>
-                <span class="visually-hidden">Rated {{ book.average_rating|floatformat:1 }} out of 5 by {{ book.rating_count }} reader{{ book.rating_count|pluralize }}</span>
-              {% else %}
-                <span class="book-list-rating-none">No ratings yet</span>
-              {% endif %}
-            </p>
-            <dl class="book-list-metadata">
-              <div><dt>Seller</dt><dd>{{ book.username|default:"Not provided" }}</dd></div>
-              <div><dt>Posted</dt><dd><time datetime="{{ book.publishdate|date:'Y-m-d' }}">{{ book.publishdate|date:"M j, Y" }}</time></dd></div>
-            </dl>
-            {% if book.reference_url %}
-              <a class="book-reference" href="{{ book.reference_url }}" target="_blank" rel="noopener noreferrer" aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference <span aria-hidden="true">↗</span></a>
-            {% else %}
-              <p class="book-list-reference-missing">Reference: Not provided</p>
-            {% endif %}
-          </div>
-          <div class="book-list-actions">
-            <p class="book-list-price">${{ book.price|floatformat:2 }} <span>USD</span></p>
-            <a class="btn btn-outline-primary" href="{% url 'book_detail' book.id %}" aria-label="View {{ book.name }}">View book <span aria-hidden="true">→</span></a>
-            {% if can_manage %}
-              <a class="btn btn-outline-secondary btn-sm" href="{% url 'book_edit' book.id %}" aria-label="Edit {{ book.name }}">Edit</a>
-              <form method="post" action="{% url 'book_toggle_sold' book.id %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-secondary btn-sm" aria-label="{% if book.is_sold %}Mark {{ book.name }} as available{% else %}Mark {{ book.name }} as sold{% endif %}">{% if book.is_sold %}Mark available{% else %}Mark as sold{% endif %}</button>
-              </form>
-              <form method="post" action="{% url 'book_delete' book.id %}" onsubmit="return confirm('Delete &quot;{{ book.name|escapejs }}&quot;? This cannot be undone.');">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-danger btn-sm" aria-label="Delete {{ book.name }}">Delete</button>
-              </form>
-            {% endif %}
-          </div>
-        </article>
-      </li>
-    {% endfor %}
-  </ul>
+                        {% endif %}
+                    </div>
+                    <div class="book-list-information">
+                        <h2 id="book-title-{{ book.id }}"><a class="book-list-title"
+                                                             href="{% url 'book_detail' book.id %}">{{ book.name }}</a>
+                            {% if book.is_sold %} <span class="sold-badge">Sold</span>{% endif %}</h2>
+                        <p class="book-list-author"><span
+                                class="visually-hidden">Author: </span>by {{ book.author|default:"Not provided" }}</p>
+                        <p class="book-list-rating">
+                            {% if book.rating_count %}
+                                <span aria-hidden="true">★ {{ book.average_rating|floatformat:1 }} ({{ book.rating_count }})</span>
+                                <span class="visually-hidden">Rated {{ book.average_rating|floatformat:1 }} out of 5 by {{ book.rating_count }} reader{{ book.rating_count|pluralize }}</span>
+                            {% else %}
+                                <span class="book-list-rating-none">No ratings yet</span>
+                            {% endif %}
+                        </p>
+                        <dl class="book-list-metadata">
+                            <div>
+                                <dt>Seller</dt>
+                                <dd>{{ book.username|default:"Not provided" }}</dd>
+                            </div>
+                            <div>
+                                <dt>Posted</dt>
+                                <dd>
+                                    <time datetime="{{ book.publishdate|date:'Y-m-d' }}">{{ book.publishdate|date:"M j, Y" }}</time>
+                                </dd>
+                            </div>
+                        </dl>
+                        {% if book.reference_url %}
+                            <a class="book-reference" href="{{ book.reference_url }}" target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Reference for {{ book.name }} (opens in a new tab)">View reference <span
+                                    aria-hidden="true">↗</span></a>
+                        {% else %}
+                            <p class="book-list-reference-missing">Reference: Not provided</p>
+                        {% endif %}
+                    </div>
+                    <div class="book-list-actions">
+                        <p class="book-list-price">${{ book.price|floatformat:2 }} <span>USD</span></p>
+                        <a class="btn btn-outline-primary" href="{% url 'book_detail' book.id %}"
+                           aria-label="View {{ book.name }}">View book <span aria-hidden="true">→</span></a>
+                        {% if can_manage %}
+                            <a class="btn btn-outline-secondary btn-sm" href="{% url 'book_edit' book.id %}"
+                               aria-label="Edit {{ book.name }}">Edit</a>
+                            <form method="post" action="{% url 'book_toggle_sold' book.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-secondary btn-sm"
+                                        aria-label="{% if book.is_sold %}Mark {{ book.name }} as available{% else %}Mark {{ book.name }} as sold{% endif %}">
+                                    {% if book.is_sold %}Mark available{% else %}Mark as sold{% endif %}</button>
+                            </form>
+                            <form method="post" action="{% url 'book_delete' book.id %}"
+                                  onsubmit="return confirm('Delete &quot;{{ book.name|escapejs }}&quot;? This cannot be undone.');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm"
+                                        aria-label="Delete {{ book.name }}">Delete
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            </li>
+        {% endfor %}
+    </ul>
 {% else %}
-  <div class="empty-state catalogue-empty">
-    {% include "bookMng/includes/book_placeholder.html" %}
-    {% if filters_active %}
-      <p>No books match these filters.</p>
-    {% else %}
-      <p>{{ empty_message }}</p>
-      <a class="btn btn-outline-primary" href="{% url 'postbook' %}">Share a book</a>
-    {% endif %}
-  </div>
+    <div class="empty-state catalogue-empty">
+        {% include "bookMng/includes/book_placeholder.html" %}
+        {% if filters_active %}
+            <p>No books match these filters.</p>
+        {% else %}
+            <p>{{ empty_message }}</p>
+            <a class="btn btn-outline-primary" href="{% url 'postbook' %}">Share a book</a>
+        {% endif %}
+    </div>
 {% endif %}

@@ -1,92 +1,92 @@
 .table-scroll {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
 }
 
 .professional-table {
-  width: 100%;
-  min-width: 560px;
-  border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
 }
 
 .professional-table.book-table {
-  min-width: 960px;
-  table-layout: fixed;
+    min-width: 960px;
+    table-layout: fixed;
 }
 
 .professional-table.book-table th:first-child {
-  width: 132px;
+    width: 132px;
 }
 
 .professional-table th,
 .professional-table td {
-  padding: 16px;
-  text-align: left;
-  vertical-align: middle;
-  border-bottom: 1px solid #dee2e6;
-  overflow-wrap: anywhere;
+    padding: 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+    overflow-wrap: anywhere;
 }
 
 .professional-table thead th {
-  background: #212529;
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 600;
+    background: #212529;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
 .professional-table tbody tr:nth-child(even) {
-  background: #f8f9fa;
+    background: #f8f9fa;
 }
 
 .professional-table tbody tr:hover {
-  background: #e9ecef;
+    background: #e9ecef;
 }
 
 .professional-table td:first-child {
-  font-weight: 600;
+    font-weight: 600;
 }
 
 .professional-table .book-picture,
 .professional-table .book-cover-placeholder {
-  display: block;
-  width: 100px;
-  height: 140px;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  background: #f8f9fa;
+    display: block;
+    width: 100px;
+    height: 140px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #f8f9fa;
 }
 
 .professional-table .book-picture {
-  object-fit: contain;
+    object-fit: contain;
 }
 
 .professional-table .book-cover-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  color: #5c636a;
-  font-size: 0.875rem;
-  font-weight: 400;
-  text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    color: #5c636a;
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: center;
 }
 
 .professional-table .book-price {
-  white-space: nowrap;
-  font-weight: 600;
+    white-space: nowrap;
+    font-weight: 600;
 }
 
 .professional-table .book-reference {
-  white-space: normal;
+    white-space: normal;
 }
 
 .professional-table .book-missing {
-  color: #5c636a;
+    color: #5c636a;
 }
 
 .professional-table .empty-state {
-  font-weight: 400;
+    font-weight: 400;
 }

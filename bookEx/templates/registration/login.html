@@ -6,19 +6,19 @@
 {% block title %}Login | Book Exchange{% endblock title %}
 
 {% block content %}
-  <div class="page-panel form-panel">
-    <div class="page-header">
-      <div>
-        <h1>User Login</h1>
-        <p class="page-description">Sign in to browse, post books, and message other readers.</p>
-      </div>
+    <div class="page-panel form-panel">
+        <div class="page-header">
+            <div>
+                <h1>User Login</h1>
+                <p class="page-description">Sign in to browse, post books, and message other readers.</p>
+            </div>
+        </div>
+        <form action="{% url 'login' %}" class="site-form" method="post">
+            {{ form.as_p }}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+        <p class="form-alternative">New to Book Exchange? <a href="{% url 'register' %}">Create an account</a></p>
     </div>
-    <form action="{% url 'login' %}" class="site-form" method="post">
-      {{ form.as_p }}
-      <input type="hidden" name="next" value="{{ next }}">
-      {% csrf_token %}
-      <button class="btn btn-primary" type="submit">Login</button>
-    </form>
-    <p class="form-alternative">New to Book Exchange? <a href="{% url 'register' %}">Create an account</a></p>
-  </div>
 {% endblock content %}

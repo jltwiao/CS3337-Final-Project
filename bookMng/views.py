@@ -3,11 +3,11 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import redirect_to_login
+from django.core.paginator import Paginator
 from django.db.models import Avg, Count, F, Q
 from django.db.models.functions import Lower
 from django.http import Http404, HttpRequest, HttpResponse
 from django.http import HttpResponseRedirect
-from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
@@ -46,7 +46,6 @@ BOOKS_PER_PAGE = 10
 
 
 def apply_filters(request, books):
-
     form = CatalogueFilterForm(request.GET)
     form.is_valid()
     data = form.cleaned_data
@@ -103,7 +102,7 @@ class Register(CreateView):
 @login_required(login_url=reverse_lazy('login'))
 def displaybooks(request):
     context = catalogue_context(request, Book.objects.filter(is_sold=False), page=True)
-    return render(request, 'bookMng/displaybooks.html', context)
+    return render(request, 'bookMng/navigation/displaybooks.html', context)
 
 
 @login_required(login_url=reverse_lazy('login'))
@@ -124,7 +123,7 @@ def postbook(request):
         if 'submitted' in request.GET:
             submitted = True
     return render(request,
-                  'bookMng/postbook.html',
+                  'bookMng/navigation/postbook.html',
                   {
                       'form': form,
                       'item_list': MainMenu.objects.all(),
@@ -141,6 +140,7 @@ def index(request):
                       'item_list': MainMenu.objects.all(),
                       'recent_books': recent_books,
                   })
+
 
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def book_detail(request, book_id):
@@ -179,7 +179,7 @@ def book_detail(request, book_id):
         else:
             return HttpResponse('Unknown action.', status=400)
 
-    return render(request, 'bookMng/book_detail.html', {
+    return render(request, 'bookMng/includes/book_detail.html', {
         'book': book,
         'comments': book.comments.select_related('user'),
         'rating_summary': book.ratings.aggregate(average=Avg('score'), count=Count('id')),
@@ -194,12 +194,13 @@ def book_detail(request, book_id):
 @require_GET
 def bookmarks(request):
     context = catalogue_context(request, request.user.bookmarked_books.all(), default_sort='title_az')
-    return render(request, 'bookMng/bookmarks.html', context)
+    return render(request, 'bookMng/navigation/bookmarks.html', context)
+
 
 @login_required(login_url=reverse_lazy('login'))
 def mybooks(request):
     context = catalogue_context(request, Book.objects.filter(username=request.user))
-    return render(request, 'bookMng/mybooks.html', context)
+    return render(request, 'bookMng/navigation/mybooks.html', context)
 
 
 @login_required(login_url=reverse_lazy('login'))
@@ -222,7 +223,7 @@ def book_edit(request, book_id):
     else:
         form = BookEditForm(instance=book)
 
-    return render(request, 'bookMng/book_edit.html', {
+    return render(request, 'bookMng/actions/book_edit.html', {
         'form': form,
         'book': book,
         'item_list': MainMenu.objects.all(),
@@ -254,7 +255,7 @@ def book_delete(request, book_id):
     book.delete()
 
     return render(request,
-                  'bookMng/book_delete.html',
+                  'bookMng/actions/book_delete.html',
                   {
                       'item_list': MainMenu.objects.all(),
                   })
@@ -291,13 +292,13 @@ def inbox(request: HttpRequest) -> HttpResponse:
         "thread_data": thread_data,
         'item_list': MainMenu.objects.all(),
     }
-    return render(request, "bookMng/inbox.html", context)
+    return render(request, "bookMng/navigation/inbox.html", context)
 
 
 @require_GET
 def aboutus(request):
     return render(request,
-                  'bookMng/aboutus.html',
+                  'bookMng/navigation/aboutus.html',
                   {
                       'item_list': MainMenu.objects.all()
                   })
@@ -316,7 +317,8 @@ def search_books(request):
 
     context = catalogue_context(request, books, page=True)
     context['query'] = query
-    return render(request, 'bookMng/search_book.html', context)
+    return render(request, 'bookMng/navigation/search_book.html', context)
+
 
 @login_required
 @require_http_methods(["GET", "POST"])
@@ -358,7 +360,7 @@ def thread_detail(request: HttpRequest, thread_id: int) -> HttpResponse:
         "thread_messages": thread_messages,
         'item_list': MainMenu.objects.all(),
     }
-    return render(request, "bookMng/thread.html", context)
+    return render(request, "bookMng/includes/thread.html", context)
 
 
 @login_required
@@ -382,7 +384,7 @@ def compose_message(request: HttpRequest) -> HttpResponse:
             messages.error(request, "Please choose a recipient.")
             return render(
                 request,
-                "bookMng/compose.html",
+                "bookMng/actions/compose.html",
                 {
                     "available_users": available_users,
                     "selected_user": selected_user,
@@ -399,7 +401,7 @@ def compose_message(request: HttpRequest) -> HttpResponse:
             messages.error(request, "Message body cannot be empty.")
             return render(
                 request,
-                "bookMng/compose.html",
+                "bookMng/actions/compose.html",
                 {
                     "available_users": available_users,
                     "selected_user": recipient,
@@ -423,7 +425,7 @@ def compose_message(request: HttpRequest) -> HttpResponse:
         "selected_user": selected_user,
         'item_list': MainMenu.objects.all(),
     }
-    return render(request, "bookMng/compose.html", context)
+    return render(request, "bookMng/actions/compose.html", context)
 
 
 @login_required

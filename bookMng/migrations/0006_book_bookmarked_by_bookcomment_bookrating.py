@@ -7,7 +7,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('bookMng', '0005_book_author'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),

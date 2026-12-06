@@ -6,13 +6,13 @@
 {% block title %}Registration Complete | Book Exchange{% endblock title %}
 
 {% block content %}
-  <div class="page-panel form-panel">
-    <div class="page-header">
-      <h1>Registration Complete</h1>
+    <div class="page-panel form-panel">
+        <div class="page-header">
+            <h1>Registration Complete</h1>
+        </div>
+        <p role="status">Your account was created successfully. You can now log in.</p>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="{% url 'login' %}?next=/">Login</a>
+        </div>
     </div>
-    <p role="status">Your account was created successfully. You can now log in.</p>
-    <div class="page-actions">
-      <a class="btn btn-primary" href="{% url 'login' %}?next=/">Login</a>
-    </div>
-  </div>
 {% endblock content %}

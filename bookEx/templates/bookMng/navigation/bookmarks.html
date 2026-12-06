@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Bookmarks | Book Exchange{% endblock title %}
+
+{% block content %}
+    <section class="page-panel catalogue-panel" aria-labelledby="bookmarks-heading">
+        <div class="page-header catalogue-header">
+            <div>
+                <p class="catalogue-eyebrow">Keep a good book close</p>
+                <h1 id="bookmarks-heading">Bookmarks</h1>
+                <p class="page-description">The books that caught your eye, all in one place.</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">Explore more books</a>
+        </div>
+        <div class="catalogue-toolbar">
+            <p>{{ total_count }} saved book{{ total_count|pluralize }}</p>
+            {% include "bookMng/includes/sort_form.html" %}
+        </div>
+        {% include "bookMng/includes/book_list.html" with list_label="Bookmarked books" empty_message="No bookmarked books yet." %}
+    </section>
+{% endblock content %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Search Books | Book Exchange{% endblock title %}
+
+{% block content %}
+    <section class="page-panel catalogue-panel" aria-labelledby="search-heading">
+        <div class="page-header catalogue-header">
+            <div>
+                <p class="catalogue-eyebrow">Find your next read</p>
+                <h1 id="search-heading">Search Books</h1>
+                <p class="page-description">A title you love, an author you follow, or a seller you know.</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">Browse all books</a>
+        </div>
+        <form method="get" action="{% url 'search_books' %}" class="site-form catalogue-search" role="search">
+            <div class="catalogue-search-field">
+                <label for="book-search">Title, author, or seller</label>
+                <input type="search" id="book-search" name="q" value="{{ query }}"
+                       placeholder="What are you looking for?">
+            </div>
+            <button type="submit" class="btn btn-primary">Search books <span aria-hidden="true">→</span></button>
+        </form>
+        {% if query %}
+            <div class="catalogue-toolbar">
+                <p role="status">{{ total_count }} result{{ total_count|pluralize }} for <strong>“{{ query }}”</strong>
+                </p>
+                {% include "bookMng/includes/sort_form.html" %}
+                <a href="{% url 'search_books' %}">Clear search</a>
+            </div>
+            {% include "bookMng/includes/book_list.html" with list_label="Search results" empty_message="No books found. Try another title, author, or seller." %}
+            {% include "bookMng/includes/pagination.html" %}
+        {% else %}
+            <div class="empty-state catalogue-empty">
+                {% include "bookMng/includes/book_placeholder.html" %}
+                <h2>Start with a little curiosity.</h2>
+                <p>Enter a title, author, or seller above to search the book listings.</p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock content %}

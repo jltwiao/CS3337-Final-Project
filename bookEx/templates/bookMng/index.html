@@ -4,59 +4,64 @@
 {% block title %}Home | Book Exchange{% endblock title %}
 
 {% block content %}
-<section class="hero">
-    <div class="hero-inner">
-        <h1>Find your next book.<br>Share your own.</h1>
-        <p class="hero-sub">Buy, sell, and swap books with other students at CSULA.</p>
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Find your next book.<br>Share your own.</h1>
+            <p class="hero-sub">Buy, sell, and swap books with other students at CSULA.</p>
 
-        <form method="get" action="{% url 'search_books' %}" class="hero-search" role="search">
-            <input type="search" name="q" placeholder="Search by title, author, or seller" aria-label="Search books">
-            <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button>
-        </form>
+            <form method="get" action="{% url 'search_books' %}" class="hero-search" role="search">
+                <input type="search" name="q" placeholder="Search by title, author, or seller"
+                       aria-label="Search books">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button>
+            </form>
 
-        <div class="hero-actions">
-            <a class="btn btn-light" href="{% url 'displaybooks' %}"><i class="bi bi-book me-1"></i>Browse Books</a>
-            <a class="btn btn-outline-light" href="{% url 'postbook' %}"><i class="bi bi-plus-circle me-1"></i>Post a Book</a>
+            <div class="hero-actions">
+                <a class="btn btn-light" href="{% url 'displaybooks' %}"><i class="bi bi-book me-1"></i>Browse Books</a>
+                <a class="btn btn-outline-light" href="{% url 'postbook' %}"><i class="bi bi-plus-circle me-1"></i>Post
+                    a Book</a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="page-panel catalogue-panel recent-strip" aria-labelledby="recent-heading">
-    <div class="page-header catalogue-header">
-        <div>
-            <p class="catalogue-eyebrow">Fresh on the shelf</p>
-            <h2 id="recent-heading" class="h3 mb-1">Recently added</h2>
-            <p class="page-description">The newest listings from the community.</p>
+    <section class="page-panel catalogue-panel recent-strip" aria-labelledby="recent-heading">
+        <div class="page-header catalogue-header">
+            <div>
+                <p class="catalogue-eyebrow">Fresh on the shelf</p>
+                <h2 id="recent-heading" class="h3 mb-1">Recently added</h2>
+                <p class="page-description">The newest listings from the community.</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">View all</a>
         </div>
-        <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">View all</a>
-    </div>
 
-    <ul class="catalogue-shelf" role="list" aria-label="Recently added books">
-        {% for book in recent_books %}
-        <li>
-            <article class="catalogue-shelf-card" aria-labelledby="recent-book-{{ book.id }}">
-                <div class="catalogue-shelf-cover">
-                {% if book.cover_url %}
-                    <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}" width="100" height="140" loading="lazy">
-                {% else %}
-                    <span class="book-cover-placeholder catalogue-cover-placeholder">
+        <ul class="catalogue-shelf" role="list" aria-label="Recently added books">
+            {% for book in recent_books %}
+                <li>
+                    <article class="catalogue-shelf-card" aria-labelledby="recent-book-{{ book.id }}">
+                        <div class="catalogue-shelf-cover">
+                            {% if book.cover_url %}
+                                <img class="book-picture" src="{{ book.cover_url }}" alt="Cover of {{ book.name }}"
+                                     width="100" height="140" loading="lazy">
+                            {% else %}
+                                <span class="book-cover-placeholder catalogue-cover-placeholder">
                         {% include "bookMng/includes/book_placeholder.html" %}
                         <span>No cover available</span>
                     </span>
-                {% endif %}
-                </div>
-                <h3 id="recent-book-{{ book.id }}"><a class="book-list-title" href="{% url 'book_detail' book.id %}">{{ book.name }}</a></h3>
-                <p class="catalogue-shelf-author">{{ book.author|default:"Not provided" }}</p>
-                <p class="catalogue-shelf-price">${{ book.price|floatformat:2 }}</p>
-            </article>
-        </li>
-        {% empty %}
-        <li class="empty-state catalogue-empty catalogue-shelf-empty">
-            {% include "bookMng/includes/book_placeholder.html" %}
-            <p>No books posted yet. Be the first!</p>
-            <a class="btn btn-outline-primary" href="{% url 'postbook' %}">Share a book</a>
-        </li>
-        {% endfor %}
-    </ul>
-</section>
+                            {% endif %}
+                        </div>
+                        <h3 id="recent-book-{{ book.id }}"><a class="book-list-title"
+                                                              href="{% url 'book_detail' book.id %}">{{ book.name }}</a>
+                        </h3>
+                        <p class="catalogue-shelf-author">{{ book.author|default:"Not provided" }}</p>
+                        <p class="catalogue-shelf-price">${{ book.price|floatformat:2 }}</p>
+                    </article>
+                </li>
+            {% empty %}
+                <li class="empty-state catalogue-empty catalogue-shelf-empty">
+                    {% include "bookMng/includes/book_placeholder.html" %}
+                    <p>No books posted yet. Be the first!</p>
+                    <a class="btn btn-outline-primary" href="{% url 'postbook' %}">Share a book</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
 {% endblock content %}

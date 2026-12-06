@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit {{ book.name }} | Book Exchange{% endblock title %}
+
+{% block content %}
+    <div class="page-panel form-panel">
+        <div class="page-header">
+            <div>
+                <h1>Edit Book</h1>
+                <p class="page-description">Update the details for “{{ book.name }}”.</p>
+            </div>
+        </div>
+        <form action="" class="site-form" enctype="multipart/form-data" method="post" novalidate>
+            {{ form.as_p }}
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            <a class="btn btn-outline-secondary" href="{% url 'mybooks' %}">Cancel</a>
+        </form>
+    </div>
+{% endblock content %}

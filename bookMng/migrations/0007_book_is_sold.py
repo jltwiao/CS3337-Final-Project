@@ -2,7 +2,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('bookMng', '0006_book_bookmarked_by_bookcomment_bookrating'),
     ]

@@ -41,7 +41,6 @@ class BookEditForm(BookForm):
 
 
 class CatalogueFilterForm(forms.Form):
-
     RATING_CHOICES = [
         ('', 'Any rating'),
         ('4', '4★ and up'),

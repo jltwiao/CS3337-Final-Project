@@ -121,6 +121,7 @@ class MainMenu(models.Model):
     def __str__(self):
         return self.item
 
+
 class Book(models.Model):
     name = models.CharField(max_length=200)
     author = models.CharField(max_length=200, default='')

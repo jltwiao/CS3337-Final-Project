@@ -61,7 +61,7 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(ellipse at 8% 12%, var(--experience-ambient-a), transparent 48%),
-                radial-gradient(ellipse at 92% 86%, var(--experience-ambient-b), transparent 45%);
+    radial-gradient(ellipse at 92% 86%, var(--experience-ambient-b), transparent 45%);
     animation: ambient-breathe 20s ease-in-out infinite alternate;
 }
 
@@ -265,7 +265,7 @@ html[data-bs-theme="dark"] .site-content .btn-outline-danger {
     line-height: 1;
     cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease,
-                color 160ms ease, transform 160ms ease;
+    color 160ms ease, transform 160ms ease;
 }
 
 .preference-toggle:hover {
@@ -334,7 +334,7 @@ html[data-bs-theme="dark"] .preference-sun {
 .site-content .btn,
 .back-to-top {
     transition: transform 160ms ease, background-color 160ms ease,
-                border-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+    border-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
 }
 
 .professional-table tbody tr {
@@ -398,20 +398,40 @@ html[data-christmas="true"] #christmas-toggle {
 }
 
 @keyframes panel-arrive {
-    from { opacity: 0.96; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0.96;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes ambient-breathe {
-    from { opacity: 0.5; }
-    to { opacity: 1; }
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes snow-fall {
-    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
-    12% { opacity: 0.7; }
-    85% { opacity: 0.7; }
-    100% { opacity: 0; transform: translate3d(var(--snow-drift, 24px), calc(100vh + 48px), 0) rotate(170deg); }
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    12% {
+        opacity: 0.7;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--snow-drift, 24px), calc(100vh + 48px), 0) rotate(170deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

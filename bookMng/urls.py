@@ -21,4 +21,3 @@ urlpatterns = [
     path('searchbooks', views.search_books, name='search_books'),
 
 ]
-
