@@ -32,6 +32,34 @@ class BookForm(ModelForm):
         }
 
 
+class BookEditForm(BookForm):
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['picture'].required = False
+        self.fields['picture'].label = 'Book cover (leave empty to keep the current one)'
+
+
+class CatalogueFilterForm(forms.Form):
+
+    RATING_CHOICES = [
+        ('', 'Any rating'),
+        ('4', '4★ and up'),
+        ('3', '3★ and up'),
+        ('2', '2★ and up'),
+    ]
+
+    min_price = forms.DecimalField(
+        required=False, min_value=0, max_digits=8, decimal_places=2, label='Min price',
+        widget=forms.NumberInput(attrs={'step': '0.01', 'min': '0', 'placeholder': 'Min $'}),
+    )
+    max_price = forms.DecimalField(
+        required=False, min_value=0, max_digits=8, decimal_places=2, label='Max price',
+        widget=forms.NumberInput(attrs={'step': '0.01', 'min': '0', 'placeholder': 'Max $'}),
+    )
+    min_rating = forms.ChoiceField(required=False, choices=RATING_CHOICES, label='Rating')
+
+
 class BookCommentForm(ModelForm):
     class Meta:
         model = BookComment

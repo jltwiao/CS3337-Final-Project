@@ -22,7 +22,7 @@
 
     <div class="book-detail-info">
       <p class="book-detail-eyebrow">THE BOOK EXCHANGE</p>
-      <h1 id="book-title">{{ book.name }}</h1>
+      <h1 id="book-title">{{ book.name }}{% if book.is_sold %} <span class="sold-badge">Sold</span>{% endif %}</h1>
       <p class="book-detail-author"><span class="visually-hidden">Author: </span>by {{ book.author|default:"Not provided" }}</p>
 
       <a class="book-detail-rating-link" href="#ratings">
@@ -98,7 +98,9 @@
         </div>
       </div>
 
-      {% if user.is_authenticated %}
+      {% if user.is_authenticated and user_rating %}
+        <p class="book-rating-saved">Your rating: <strong>{{ user_rating.score }} / 5</strong>. Thanks for rating! Ratings can only be submitted once.</p>
+      {% elif user.is_authenticated %}
         <form method="post" class="book-rating-form">
           {% csrf_token %}<input type="hidden" name="action" value="rate">
           <fieldset class="rating-field">
@@ -116,8 +118,7 @@
               {% endfor %}
             </div>
           </fieldset>
-          <button class="btn btn-primary" type="submit">{% if user_rating %}Update rating{% else %}Save Rating{% endif %}</button>
-          {% if user_rating %}<p class="book-rating-saved">Your saved rating: <strong>{{ user_rating.score }} / 5</strong></p>{% endif %}
+          <button class="btn btn-primary" type="submit">Save Rating</button>
         </form>
       {% else %}
         <p class="book-rating-invite"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to rate this book</a> and help other readers.</p>

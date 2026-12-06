@@ -13,7 +13,8 @@
       <a class="btn btn-outline-secondary" href="{% url 'displaybooks' %}">Explore more books</a>
     </div>
     <div class="catalogue-toolbar">
-      <p>{{ books|length }} saved book{{ books|length|pluralize }}</p>
+      <p>{{ total_count }} saved book{{ total_count|pluralize }}</p>
+      {% include "bookMng/includes/sort_form.html" %}
     </div>
     {% include "bookMng/includes/book_list.html" with list_label="Bookmarked books" empty_message="No bookmarked books yet." %}
   </section>

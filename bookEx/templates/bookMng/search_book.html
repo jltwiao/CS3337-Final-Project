@@ -21,10 +21,12 @@
     </form>
     {% if query %}
       <div class="catalogue-toolbar">
-        <p role="status">{{ books|length }} result{{ books|length|pluralize }} for <strong>“{{ query }}”</strong></p>
+        <p role="status">{{ total_count }} result{{ total_count|pluralize }} for <strong>“{{ query }}”</strong></p>
+        {% include "bookMng/includes/sort_form.html" %}
         <a href="{% url 'search_books' %}">Clear search</a>
       </div>
       {% include "bookMng/includes/book_list.html" with list_label="Search results" empty_message="No books found. Try another title, author, or seller." %}
+      {% include "bookMng/includes/pagination.html" %}
     {% else %}
       <div class="empty-state catalogue-empty">
         {% include "bookMng/includes/book_placeholder.html" %}

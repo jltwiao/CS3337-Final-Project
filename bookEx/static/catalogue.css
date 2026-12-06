@@ -1,4 +1,3 @@
-/* Book collections share the detail page's surfaces, typography, and blue accents. */
 .catalogue-panel {
     padding: clamp(20px, 3vw, 36px);
     border-radius: 18px;
@@ -55,6 +54,43 @@
 
 .catalogue-toolbar a:hover {
     text-decoration: underline;
+}
+
+.catalogue-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 0 auto;
+}
+
+.catalogue-sort label {
+    margin: 0;
+    color: var(--experience-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.catalogue-sort select {
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--experience-input-border);
+    border-radius: 10px;
+    background-color: var(--experience-surface);
+    color: var(--experience-text);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.catalogue-sort select:hover {
+    border-color: var(--experience-focus);
+}
+
+.catalogue-sort select:focus-visible {
+    border-color: var(--experience-focus);
+    outline: 3px solid var(--experience-focus);
+    outline-offset: 2px;
 }
 
 .book-list {
@@ -277,7 +313,6 @@
     line-height: 1.6;
 }
 
-/* Home uses the same cover treatment and readable, wrapping book titles. */
 .catalogue-shelf {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -430,6 +465,15 @@
         align-items: stretch;
     }
 
+    .catalogue-sort {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .catalogue-sort select {
+        flex: 1 1 auto;
+    }
+
     .book-list-entry {
         grid-template-columns: 82px minmax(0, 1fr);
         gap: 13px;
@@ -483,4 +527,79 @@
     .hero-search {
         flex-direction: column;
     }
+}
+
+.catalogue-sort {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.catalogue-sort-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.catalogue-sort input[type="number"],
+.catalogue-sort select {
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--experience-input-border);
+    border-radius: 10px;
+    background-color: var(--experience-surface);
+    color: var(--experience-text);
+    font: inherit;
+}
+
+.catalogue-sort input[type="number"] {
+    width: 6.5rem;
+}
+
+.catalogue-clear-filters {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.book-list-rating {
+    margin: -10px 0 12px;
+    color: var(--experience-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.book-list-rating-none {
+    color: var(--experience-muted);
+    font-weight: 400;
+}
+
+.sold-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border: 1px solid var(--experience-border);
+    border-radius: 999px;
+    background: var(--experience-subtle);
+    color: var(--experience-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.catalogue-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 0 4px;
+}
+
+.catalogue-pagination-status {
+    color: var(--experience-muted);
+    font-size: 0.875rem;
+}
+
+.catalogue-pagination .disabled {
+    opacity: 0.5;
+    pointer-events: none;
 }

@@ -130,6 +130,7 @@ class Book(models.Model):
     picture = models.FileField(upload_to='bookEx/static/uploads')
     pic_path = models.CharField(max_length=300, editable=False, blank=True)
     username = models.ForeignKey(User, blank=True, null=True, on_delete=models.CASCADE)
+    is_sold = models.BooleanField(default=False)
     bookmarked_by = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='bookmarked_books', blank=True)
 
     @property

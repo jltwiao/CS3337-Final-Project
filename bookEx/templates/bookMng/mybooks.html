@@ -13,8 +13,9 @@
       <a class="btn btn-primary" href="{% url 'postbook' %}"><span aria-hidden="true">＋</span> Post a Book</a>
     </div>
     <div class="catalogue-toolbar">
-      <p>{{ books|length }} book{{ books|length|pluralize }} posted by you</p>
+      <p>{{ total_count }} book{{ total_count|pluralize }} posted by you</p>
+      {% include "bookMng/includes/sort_form.html" %}
     </div>
-    {% include "bookMng/includes/book_list.html" with list_label="Your books" can_delete=True empty_message="You have not posted any books yet." %}
+    {% include "bookMng/includes/book_list.html" with list_label="Your books" can_manage=True empty_message="You have not posted any books yet." %}
   </section>
 {% endblock content %}
